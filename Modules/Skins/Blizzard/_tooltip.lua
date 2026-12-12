@@ -201,8 +201,13 @@ function Module:OnEnable()
                 end
 
                 if itemLink then
-                    local azerite = C_AzeriteEmpoweredItem.IsAzeriteEmpoweredItemByID(itemLink) or
-                        C_AzeriteItem.IsAzeriteItemByID(itemLink) or false
+                    local isAzeriteEmpowered = C_AzeriteEmpoweredItem
+                        and C_AzeriteEmpoweredItem.IsAzeriteEmpoweredItemByID
+                        and C_AzeriteEmpoweredItem.IsAzeriteEmpoweredItemByID(itemLink)
+                    local isAzerite = C_AzeriteItem
+                        and C_AzeriteItem.IsAzeriteItemByID
+                        and C_AzeriteItem.IsAzeriteItemByID(itemLink)
+                    local azerite = isAzeriteEmpowered or isAzerite or false
                     local _, _, itemRarity = C_Item.GetItemInfo(itemLink)
                     
                     if itemRarity and itemRarity >= 2 then

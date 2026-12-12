@@ -1,4 +1,5 @@
 local Module = SUI:NewModule("General.Stackbuy");
+local GetItemInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
 
 function Module:OnEnable()
     local db = SUI.db.profile.general.automation.stackbuy

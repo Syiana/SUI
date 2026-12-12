@@ -3,9 +3,9 @@ local Module = SUI:NewModule("Skins.Guild");
 function Module:OnEnable()
     if (SUI:Color()) then
         SUI:Skin(GuildRegistrarFrame, true)
-        SUI:Skin(GuildRegistrarFrame.NineSlice, true)
+        SUI:SkinPath("GuildRegistrarFrame.NineSlice", true)
         SUI:Skin(TabardFrame, true)
-        SUI:Skin(TabardFrame.NineSlice, true)
+        SUI:SkinPath("TabardFrame.NineSlice", true)
 
         local f = CreateFrame("Frame")
         f:RegisterEvent("ADDON_LOADED")
@@ -21,14 +21,14 @@ function Module:OnEnable()
                     GuildBankFrameMiddle,
                     GuildBankFrameRight
                 }, true, true)
-                SUI:Skin(GuildBankFrame.MoneyFrameBG, true)
-                SUI:Skin(GuildBankFrame.Column1, true)
-                SUI:Skin(GuildBankFrame.Column2, true)
-                SUI:Skin(GuildBankFrame.Column3, true)
-                SUI:Skin(GuildBankFrame.Column4, true)
-                SUI:Skin(GuildBankFrame.Column5, true)
-                SUI:Skin(GuildBankFrame.Column6, true)
-                SUI:Skin(GuildBankFrame.Column7, true)
+                SUI:SkinPath("GuildBankFrame.MoneyFrameBG", true)
+                SUI:SkinPath("GuildBankFrame.Column1", true)
+                SUI:SkinPath("GuildBankFrame.Column2", true)
+                SUI:SkinPath("GuildBankFrame.Column3", true)
+                SUI:SkinPath("GuildBankFrame.Column4", true)
+                SUI:SkinPath("GuildBankFrame.Column5", true)
+                SUI:SkinPath("GuildBankFrame.Column6", true)
+                SUI:SkinPath("GuildBankFrame.Column7", true)
             end
         end)
     end

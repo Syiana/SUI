@@ -42,7 +42,7 @@ function Module:OnEnable()
         end
 
         -- Alternate Power Bar
-        for i, v in ipairs({
+        for i, v in pairs({
             PlayerFrameAlternateManaBarBorder,
             PlayerFrameAlternateManaBarLeftBorder,
             PlayerFrameAlternateManaBarRightBorder,

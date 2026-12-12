@@ -11,7 +11,9 @@ function Module:OnEnable()
                 CancelDuel()
                 StaticPopup_Hide("DUEL_REQUESTED")
             elseif event == "PET_BATTLE_PVP_DUEL_REQUESTED" then
-                C_PetBattles.CancelPVPDuel()
+                if C_PetBattles and C_PetBattles.CancelPVPDuel then
+                    C_PetBattles.CancelPVPDuel()
+                end
                 StaticPopup_Hide("PET_BATTLE_PVP_DUEL_REQUESTED")
             end
         end)

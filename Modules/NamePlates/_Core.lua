@@ -1,4 +1,12 @@
 local Module = SUI:NewModule("NamePlates.Core");
+local canaccessvalue = canaccessvalue
+
+local function isReadableValue(value)
+    if type(canaccessvalue) == "function" then
+        return canaccessvalue(value)
+    end
+    return true
+end
 
 function Module:OnEnable()
     if C_AddOns.IsAddOnLoaded('Plater') or C_AddOns.IsAddOnLoaded('TidyPlates_ThreatPlates') or C_AddOns.IsAddOnLoaded('TidyPlates') or C_AddOns.IsAddOnLoaded('Kui_Nameplates') then return end
@@ -527,6 +535,10 @@ function Module:OnEnable()
             local _, _, _, _, _, _, _, castInterrupt = UnitCastingInfo(self.unit);
             local _, _, _, _, _, _, channelInterrupt, _, _, _ = UnitChannelInfo(self.unit);
 
+            -- Cast interruptibility can be a restricted value in combat.
+            if not isReadableValue(castInterrupt) then castInterrupt = nil end
+            if not isReadableValue(channelInterrupt) then channelInterrupt = nil end
+
             if self and self.Icon then
                 if self.BorderShield then
                     self.BorderShield:ClearAllPoints()
@@ -599,16 +611,30 @@ function Module:OnEnable()
                     else
                         local maxHealth = UnitHealthMax(self.unit)
                         local currentHealth = UnitHealth(self.unit)
-                        --local _, maxHealth = healthBar:GetMinMaxValues()
-                        --local currentHealth = healthBar:GetValue()
-                        healthBar.text:SetText(string.format("%." .. db.decimals .. "f",
-                            (currentHealth / maxHealth) * 100) .. "%")
+                        -- Forever inherits modern restricted-value rules: do not calculate
+                        -- health percentages from values the addon is not allowed to read.
+                        if isReadableValue(maxHealth) and isReadableValue(currentHealth)
+                            and type(maxHealth) == "number" and maxHealth > 0
+                            and type(currentHealth) == "number" then
+                            healthBar.text:SetText(string.format("%." .. db.decimals .. "f",
+                                (currentHealth / maxHealth) * 100) .. "%")
+                        else
+                            healthBar.text:SetText("")
+                        end
                     end
 
                     if db.colors then
                         if UnitIsPlayer(self.unit) or (not UnitCanAttack("player", self.unit)) then return end
                         local _, _, _, _, _, id = strsplit("-", UnitGUID(self.unit) or "")
                         local _, status = UnitDetailedThreatSituation("player", self.unit)
+                        if not isReadableValue(status) then status = nil end
+                        local tapDenied = UnitIsTapDenied(unit)
+                        local playerControlled = UnitPlayerControlled(unit)
+                        local reactionIndex = UnitReaction(unit, "player")
+                        if not isReadableValue(tapDenied) then tapDenied = nil end
+                        if not isReadableValue(playerControlled) then playerControlled = nil end
+                        if not isReadableValue(reactionIndex) then reactionIndex = nil end
+                        local reaction = reactionIndex and FACTION_BAR_COLORS[reactionIndex]
                         local color = SUI_NPCColors[tonumber(id)] or { r = 0, g = 1, b = 0.6, a = 1 }
                         local nColor = SUI_NPCColors[tonumber(id)] or { r = 1, g = 0, b = 0.3, a = 1 }
 
@@ -620,13 +646,12 @@ function Module:OnEnable()
                             elseif status and (status == 1 or status == 0) then
                                 healthBar:SetStatusBarColor(1, 0, 0.3, 1)
                             else
-                                if (UnitIsTapDenied(unit)) and not UnitPlayerControlled(unit) then
+                                if (tapDenied) and not playerControlled then
                                     healthBar:SetStatusBarColor(0.5, 0.5, 0.5)
-                                elseif (not UnitIsTapDenied(unit)) then
-                                    local reaction = FACTION_BAR_COLORS[UnitReaction(unit, "player")];
-                                    if reaction and UnitReaction(unit, "player") == 4 then
+                                elseif (not tapDenied) then
+                                    if reaction and reactionIndex == 4 then
                                         healthBar:SetStatusBarColor(reaction.r, reaction.g, reaction.b);
-                                    elseif reaction and UnitReaction(unit, "player") == 2 then
+                                    elseif reaction and reactionIndex == 2 then
                                         healthBar:SetStatusBarColor(nColor.r, nColor.g, nColor.b, nColor.a)
                                     elseif reaction then
                                         healthBar:SetStatusBarColor(reaction.r, reaction.g, reaction.b);
@@ -643,13 +668,12 @@ function Module:OnEnable()
                             elseif status and (status == 1 or status == 0) then
                                 healthBar:SetStatusBarColor(color.r, color.g, color.b, color.a)
                             else
-                                if (UnitIsTapDenied(unit)) and not UnitPlayerControlled(unit) then
+                                if (tapDenied) and not playerControlled then
                                     healthBar:SetStatusBarColor(0.5, 0.5, 0.5)
-                                elseif (not UnitIsTapDenied(unit)) then
-                                    local reaction = FACTION_BAR_COLORS[UnitReaction(unit, "player")];
-                                    if reaction and UnitReaction(unit, "player") == 4 then
+                                elseif (not tapDenied) then
+                                    if reaction and reactionIndex == 4 then
                                         healthBar:SetStatusBarColor(reaction.r, reaction.g, reaction.b);
-                                    elseif reaction and UnitReaction(unit, "player") == 2 then
+                                    elseif reaction and reactionIndex == 2 then
                                         healthBar:SetStatusBarColor(nColor.r, nColor.g, nColor.b, nColor.a)
                                     elseif reaction then
                                         healthBar:SetStatusBarColor(reaction.r, reaction.g, reaction.b);
@@ -659,13 +683,12 @@ function Module:OnEnable()
                                 end
                             end
                         else
-                            if (UnitIsTapDenied(unit)) and not UnitPlayerControlled(unit) then
+                            if (tapDenied) and not playerControlled then
                                 healthBar:SetStatusBarColor(0.5, 0.5, 0.5)
-                            elseif (not UnitIsTapDenied(unit)) then
-                                local reaction = FACTION_BAR_COLORS[UnitReaction(unit, "player")];
-                                if reaction and UnitReaction(unit, "player") == 4 then
+                            elseif (not tapDenied) then
+                                if reaction and reactionIndex == 4 then
                                     healthBar:SetStatusBarColor(reaction.r, reaction.g, reaction.b);
-                                elseif reaction and UnitReaction(unit, "player") == 2 then
+                                elseif reaction and reactionIndex == 2 then
                                     healthBar:SetStatusBarColor(nColor.r, nColor.g, nColor.b, nColor.a)
                                 elseif reaction then
                                     healthBar:SetStatusBarColor(reaction.r, reaction.g, reaction.b);

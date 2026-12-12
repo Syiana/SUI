@@ -7,11 +7,11 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_InspectUI" then
                 SUI:Skin(InspectFrame, true)
-                SUI:Skin(InspectFrame.NineSlice, true)
+                SUI:SkinPath("InspectFrame.NineSlice", true)
                 SUI:Skin(InspectFrameInset, true)
-                SUI:Skin(InspectFrameInset.NineSlice, true)
+                SUI:SkinPath("InspectFrameInset.NineSlice", true)
                 SUI:Skin(InspectPaperDollItemsFrame, true)
-                SUI:Skin(InspectPaperDollItemsFrame.InspectTalents, true)
+                SUI:SkinPath("InspectPaperDollItemsFrame.InspectTalents", true)
                 SUI:Skin(InspectPVPFrame, true)
                 SUI:Skin({
                     InspectModelFrameBorderLeft,
@@ -47,15 +47,29 @@ function Module:OnEnable()
                 SUI:Skin(InspectFrameTab2, true)
                 SUI:Skin(InspectFrameTab3, true)
 
-                -- Hide
-                InspectMainHandSlotFrame:Hide()
-                _G.select(InspectMainHandSlot:GetNumRegions(), InspectMainHandSlot:GetRegions()):Hide()
-                _G.select(InspectSecondaryHandSlot:GetNumRegions(), InspectSecondaryHandSlot:GetRegions()):Hide()
+                -- Hide optional slot overlays when the inspect layout exposes them.
+                local mainHandFrame = _G["InspectMainHandSlotFrame"]
+                if mainHandFrame then
+                    mainHandFrame:Hide()
+                end
+
+                local function hideLastRegion(frame)
+                    if frame and frame.GetRegions and frame.GetNumRegions then
+                        local count = frame:GetNumRegions()
+                        local region = count and count > 0 and select(count, frame:GetRegions())
+                        if region and region.Hide then
+                            region:Hide()
+                        end
+                    end
+                end
+
+                hideLastRegion(_G["InspectMainHandSlot"])
+                hideLastRegion(_G["InspectSecondaryHandSlot"])
             end
 
             if name == "Blizzard_Professions" then
                 SUI:Skin(InspectRecipeFrame, true)
-                SUI:Skin(InspectRecipeFrame.NineSlice, true)
+                SUI:SkinPath("InspectRecipeFrame.NineSlice", true)
             end
         end)
     end

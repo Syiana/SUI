@@ -31,7 +31,10 @@ function Module:OnEnable()
 
             local function getLatency() return "|c00ffffff" .. select(4, GetNetStats()) .. "|r ms" end
 
-            local isGliding, canGlide, forwardSpeed = C_PlayerInfo.GetGlidingInfo()
+            local isGliding, canGlide, forwardSpeed
+            if C_PlayerInfo and C_PlayerInfo.GetGlidingInfo then
+                isGliding, canGlide, forwardSpeed = C_PlayerInfo.GetGlidingInfo()
+            end
             local function getMovementSpeed()
                 if isGliding then
                     return "|c00ffffff" ..

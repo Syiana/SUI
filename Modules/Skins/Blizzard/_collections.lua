@@ -8,42 +8,42 @@ function Module:OnEnable()
             if name == "Blizzard_Collections" then
                 -- Collections Frame
                 SUI:Skin(CollectionsJournal, true)
-                SUI:Skin(CollectionsJournal.NineSlice, true)
+                SUI:SkinPath("CollectionsJournal.NineSlice", true)
 
                 -- Mount Journal
                 SUI:Skin(MountJournal, true)
-                SUI:Skin(MountJournal.MountDisplay, true)
-                SUI:Skin(MountJournal.LeftInset.NineSlice, true)
-                SUI:Skin(MountJournal.BottomLeftInset, true)
-                SUI:Skin(MountJournal.BottomLeftInset.NineSlice, true)
-                SUI:Skin(MountJournal.RightInset.NineSlice, true)
-                SUI:Skin(MountJournal.BottomLeftInset.SlotButton, true)
+                SUI:SkinPath("MountJournal.MountDisplay", true)
+                SUI:SkinPath("MountJournal.LeftInset.NineSlice", true)
+                SUI:SkinPath("MountJournal.BottomLeftInset", true)
+                SUI:SkinPath("MountJournal.BottomLeftInset.NineSlice", true)
+                SUI:SkinPath("MountJournal.RightInset.NineSlice", true)
+                SUI:SkinPath("MountJournal.BottomLeftInset.SlotButton", true)
                 select(2, MountJournal.BottomLeftInset.SlotButton:GetRegions()):SetVertexColor(1, 1, 1)
 
                 -- ToyBox
                 SUI:Skin(ToyBox, true)
-                SUI:Skin(ToyBox.iconsFrame, true)
-                SUI:Skin(ToyBox.iconsFrame.NineSlice, true)
+                SUI:SkinPath("ToyBox.iconsFrame", true)
+                SUI:SkinPath("ToyBox.iconsFrame.NineSlice", true)
 
                 -- Heirlooms Journal
                 SUI:Skin(HeirloomsJournal, true)
-                SUI:Skin(HeirloomsJournal.iconsFrame, true)
-                SUI:Skin(HeirloomsJournal.iconsFrame.NineSlice, true)
+                SUI:SkinPath("HeirloomsJournal.iconsFrame", true)
+                SUI:SkinPath("HeirloomsJournal.iconsFrame.NineSlice", true)
 
                 -- Pet Journal
                 SUI:Skin(PetJournalLeftInset, true)
-                SUI:Skin(PetJournalLeftInset.NineSlice, true)
+                SUI:SkinPath("PetJournalLeftInset.NineSlice", true)
                 SUI:Skin(PetJournalPetCardInset, true)
-                SUI:Skin(PetJournalPetCardInset.NineSlice, true)
+                SUI:SkinPath("PetJournalPetCardInset.NineSlice", true)
                 SUI:Skin(PetJournalPetCard, true)
                 SUI:Skin(PetJournalLoadoutPet1, true)
                 SUI:Skin(PetJournalLoadoutPet2, true)
                 SUI:Skin(PetJournalLoadoutPet3, true)
                 SUI:Skin(PetJournalLoadoutBorder, true)
-                SUI:Skin(PetJournalRightInset.NineSlice, true)
+                SUI:SkinPath("PetJournalRightInset.NineSlice", true)
 
                 -- Wardrobe
-                SUI:Skin(WardrobeCollectionFrame.ItemsCollectionFrame, true)
+                SUI:SkinPath("WardrobeCollectionFrame.ItemsCollectionFrame", true)
 
                 -- Specific Frames
                 SUI:Skin({

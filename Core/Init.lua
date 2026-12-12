@@ -460,6 +460,13 @@ function SUI:OnInitialize()
     end
 
     function self:SendVersion(channel)
+        -- Forever restricts some player-to-player messaging from instances.
+        -- Version discovery is cosmetic, so skip it while inside an instance.
+        local inInstance = IsInInstance()
+        if inInstance then
+            return
+        end
+
         self:SendCommMessage("SUIVersion", currentVersion, channel or GetDefaultCommChannel())
     end
 
@@ -479,29 +486,73 @@ function SUI:OnInitialize()
             "A newer version is available. If you experience any errors or bugs, updating is highly recommended.")
     end
 
+    function self:GetFramePath(path)
+        if type(path) ~= "string" then
+            return nil
+        end
+
+        local frame = _G
+        for part in path:gmatch("[^%.]+") do
+            local key, index = part:match("^([%w_]+)%[(%d+)%]$")
+            if key then
+                frame = frame and frame[key]
+                frame = frame and frame[tonumber(index)]
+            else
+                frame = frame and frame[part]
+            end
+            if not frame then
+                return nil
+            end
+        end
+
+        return frame
+    end
+
+    function self:SkinPath(path, customColor, isTable)
+        return self:Skin(self:GetFramePath(path), customColor, isTable)
+    end
+
     function self:Skin(frame, customColor, isTable)
         SUI_forbiddenFrames = {
             ["CalendarCreateEventIcon"] = true,
             ["FriendsFrameIcon"] = true,
             ["MacroFramePortrait"] = true,
-            [select(3, GossipFrame:GetRegions())] = true,
             ["QuestFrameDetailPanelBg"] = true,
-            [select(3, DressUpFrame:GetRegions())] = true,
-            [select(2, ChatFrame1EditBox:GetRegions())] = true,
-            [select(2, ChatFrame2EditBox:GetRegions())] = true,
-            [select(2, ChatFrame3EditBox:GetRegions())] = true,
-            [select(2, ChatFrame4EditBox:GetRegions())] = true,
-            [select(2, ChatFrame5EditBox:GetRegions())] = true,
-            [select(2, ChatFrame6EditBox:GetRegions())] = true,
-            [select(2, ChatFrame7EditBox:GetRegions())] = true,
-            [select(1, TradeFrame.RecipientOverlay:GetRegions())] = true,
             ["StaticPopup1AlertIcon"] = true,
             ["StaticPopup2AlertIcon"] = true,
             ["StaticPopup3AlertIcon"] = true,
             ["PVPReadyDialogBackground"] = true,
             ["LFGDungeonReadyDialogBackground"] = true,
-            [select(4, LFGListInviteDialog:GetRegions())] = true,
         }
+
+        -- Several Blizzard frames are load-on-demand and are absent on Forever.
+        -- Add their protected regions only when the frame/region actually exists.
+        local function addForbiddenRegion(owner, index)
+            if not owner or not owner.GetRegions then
+                return
+            end
+
+            local region = select(index, owner:GetRegions())
+            if region then
+                SUI_forbiddenFrames[region] = true
+                local regionName = region.GetName and region:GetName()
+                if regionName then
+                    SUI_forbiddenFrames[regionName] = true
+                end
+            end
+        end
+
+        addForbiddenRegion(GossipFrame, 3)
+        addForbiddenRegion(DressUpFrame, 3)
+        addForbiddenRegion(ChatFrame1EditBox, 2)
+        addForbiddenRegion(ChatFrame2EditBox, 2)
+        addForbiddenRegion(ChatFrame3EditBox, 2)
+        addForbiddenRegion(ChatFrame4EditBox, 2)
+        addForbiddenRegion(ChatFrame5EditBox, 2)
+        addForbiddenRegion(ChatFrame6EditBox, 2)
+        addForbiddenRegion(ChatFrame7EditBox, 2)
+        addForbiddenRegion(TradeFrame and TradeFrame.RecipientOverlay, 1)
+        addForbiddenRegion(LFGListInviteDialog, 4)
 
         if (frame) then
             if not (isTable) then

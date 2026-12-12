@@ -8,10 +8,10 @@ function Module:OnEnable()
             -- Crafting Orders
             if name == "Blizzard_ProfessionsCustomerOrders" then
                 SUI:Skin(ProfessionsCustomerOrdersFrame, true)
-                SUI:Skin(ProfessionsCustomerOrdersFrame.NineSlice, true)
-                SUI:Skin(ProfessionsCustomerOrdersFrame.BrowseOrders.CategoryList.NineSlice, true)
-                SUI:Skin(ProfessionsCustomerOrdersFrame.MoneyFrameBorder, true)
-                SUI:Skin(ProfessionsCustomerOrdersFrame.MoneyFrameInset.NineSlice, true)
+                SUI:SkinPath("ProfessionsCustomerOrdersFrame.NineSlice", true)
+                SUI:SkinPath("ProfessionsCustomerOrdersFrame.BrowseOrders.CategoryList.NineSlice", true)
+                SUI:SkinPath("ProfessionsCustomerOrdersFrame.MoneyFrameBorder", true)
+                SUI:SkinPath("ProfessionsCustomerOrdersFrame.MoneyFrameInset.NineSlice", true)
 
                 -- Tabs
                 SUI:Skin(ProfessionsCustomerOrdersFrameBrowseTab, true)
@@ -21,14 +21,14 @@ function Module:OnEnable()
             -- Auction House
             if name == "Blizzard_AuctionHouseUI" then
                 SUI:Skin(AuctionHouseFrame, true)
-                SUI:Skin(AuctionHouseFrame.NineSlice, true)
-                SUI:Skin(AuctionHouseFrame.NineSlice, true)
-                SUI:Skin(AuctionHouseFrame.WoWTokenResults.GameTimeTutorial.NineSlice, true)
-                SUI:Skin(AuctionHouseFrame.BuyDialog, true)
-                SUI:Skin(AuctionHouseFrame.BuyDialog.Border, true)
-                SUI:Skin(AuctionHouseFrame.MoneyFrameBorder, true)
-                SUI:Skin(AuctionHouseFrame.MoneyFrameInset.NineSlice, true)
-                SUI:Skin(AuctionHouseFrame.CategoriesList, true)
+                SUI:SkinPath("AuctionHouseFrame.NineSlice", true)
+                SUI:SkinPath("AuctionHouseFrame.NineSlice", true)
+                SUI:SkinPath("AuctionHouseFrame.WoWTokenResults.GameTimeTutorial.NineSlice", true)
+                SUI:SkinPath("AuctionHouseFrame.BuyDialog", true)
+                SUI:SkinPath("AuctionHouseFrame.BuyDialog.Border", true)
+                SUI:SkinPath("AuctionHouseFrame.MoneyFrameBorder", true)
+                SUI:SkinPath("AuctionHouseFrame.MoneyFrameInset.NineSlice", true)
+                SUI:SkinPath("AuctionHouseFrame.CategoriesList", true)
 
                 -- Tabs
                 SUI:Skin(AuctionHouseFrameBuyTab, true)

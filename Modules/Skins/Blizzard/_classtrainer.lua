@@ -7,9 +7,9 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_TrainerUI" then
                 SUI:Skin(ClassTrainerFrame, true)
-                SUI:Skin(ClassTrainerFrame.NineSlice, true)
-                SUI:Skin(ClassTrainerFrameBottomInset.NineSlice, true)
-                SUI:Skin(ClassTrainerFrameInset.NineSlice, true)
+                SUI:SkinPath("ClassTrainerFrame.NineSlice", true)
+                SUI:SkinPath("ClassTrainerFrameBottomInset.NineSlice", true)
+                SUI:SkinPath("ClassTrainerFrameInset.NineSlice", true)
             end
         end)
     end

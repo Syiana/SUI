@@ -1,22 +1,33 @@
 local Module = SUI:NewModule("Skins.Character");
 
+local function getLastRegion(frame)
+    if not frame or not frame.GetRegions or not frame.GetNumRegions then
+        return nil
+    end
+    local count = frame:GetNumRegions()
+    if count and count > 0 then
+        return select(count, frame:GetRegions())
+    end
+    return nil
+end
+
 function Module:OnEnable()
     if (SUI:Color()) then
         SUI:Skin(CharacterFrame, true)
-        SUI:Skin(CharacterFrame.NineSlice, true)
+        SUI:SkinPath("CharacterFrame.NineSlice", true)
         SUI:Skin(CharacterFrameInset, true)
-        SUI:Skin(CharacterFrameInset.NineSlice, true)
+        SUI:SkinPath("CharacterFrameInset.NineSlice", true)
         SUI:Skin(CharacterFrameInsetRight, true)
-        SUI:Skin(CharacterFrameInsetRight.NineSlice, true)
+        SUI:SkinPath("CharacterFrameInsetRight.NineSlice", true)
         SUI:Skin(TokenFramePopup, true)
-        SUI:Skin(TokenFramePopup.Border, true)
+        SUI:SkinPath("TokenFramePopup.Border", true)
         SUI:Skin(CharacterStatsPane, true)
-        SUI:Skin(ReputationFrame.ReputationDetailFrame, true)
-        SUI:Skin(ReputationFrame.ReputationDetailFrame.Border, true)
+        SUI:SkinPath("ReputationFrame.ReputationDetailFrame", true)
+        SUI:SkinPath("ReputationFrame.ReputationDetailFrame.Border", true)
         SUI:Skin(CurrencyTransferLog, true)
-        SUI:Skin(CurrencyTransferLog.TitleContainer, true)
-        SUI:Skin(CurrencyTransferLog.NineSlice, true)
-        SUI:Skin(CurrencyTransferLogInset.NineSlice, true)
+        SUI:SkinPath("CurrencyTransferLog.TitleContainer", true)
+        SUI:SkinPath("CurrencyTransferLog.NineSlice", true)
+        SUI:SkinPath("CurrencyTransferLogInset.NineSlice", true)
         SUI:Skin({
             CharacterFeetSlotFrame,
             CharacterHandsSlotFrame,
@@ -36,8 +47,8 @@ function Module:OnEnable()
             CharacterHeadSlotFrame,
             CharacterMainHandSlotFrame,
             CharacterSecondaryHandSlotFrame,
-            _G.select(CharacterMainHandSlot:GetNumRegions(), CharacterMainHandSlot:GetRegions()),
-            _G.select(CharacterSecondaryHandSlot:GetNumRegions(), CharacterSecondaryHandSlot:GetRegions()),
+            getLastRegion(CharacterMainHandSlot),
+            getLastRegion(CharacterSecondaryHandSlot),
             PaperDollInnerBorderLeft,
             PaperDollInnerBorderRight,
             PaperDollInnerBorderTop,
@@ -59,7 +70,7 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_ItemSocketingUI" then
                 SUI:Skin(ItemSocketingFrame, true)
-                SUI:Skin(ItemSocketingFrame.NineSlice, true)
+                SUI:SkinPath("ItemSocketingFrame.NineSlice", true)
             end
         end)
     end

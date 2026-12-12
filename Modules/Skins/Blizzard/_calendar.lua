@@ -8,11 +8,11 @@ function Module:OnEnable()
             if name == "Blizzard_Calendar" then
                 SUI:Skin(CalendarFrame, true)
                 SUI:Skin(CalendarCreateEventFrame, true)
-                SUI:Skin(CalendarCreateEventFrame.Header, true)
-                SUI:Skin(CalendarCreateEventFrame.Border, true)
+                SUI:SkinPath("CalendarCreateEventFrame.Header", true)
+                SUI:SkinPath("CalendarCreateEventFrame.Border", true)
                 SUI:Skin(CalendarViewHolidayFrame, true)
-                SUI:Skin(CalendarViewHolidayFrame.Header, true)
-                SUI:Skin(CalendarViewHolidayFrame.Border, true)
+                SUI:SkinPath("CalendarViewHolidayFrame.Header", true)
+                SUI:SkinPath("CalendarViewHolidayFrame.Border", true)
                 SUI:Skin({
                     CalendarCreateEventDivider,
                     CalendarCreateEventFrameButtonBackground,

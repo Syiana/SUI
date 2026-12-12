@@ -7,9 +7,9 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_TimeManager" then
                 SUI:Skin(TimeManagerFrame, true)
-                SUI:Skin(TimeManagerFrame.NineSlice, true)
+                SUI:SkinPath("TimeManagerFrame.NineSlice", true)
                 SUI:Skin(TimeManagerFrameInset, true)
-                SUI:Skin(TimeManagerFrameInset.NineSlice, true)
+                SUI:SkinPath("TimeManagerFrameInset.NineSlice", true)
                 SUI:Skin({ StopwatchFrameBackgroundLeft }, true, true)
             end
         end)

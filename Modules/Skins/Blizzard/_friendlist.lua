@@ -3,23 +3,23 @@ local Module = SUI:NewModule("Skins.Friendlist");
 function Module:OnEnable()
     if (SUI:Color()) then
         SUI:Skin(AddFriendEntryFrame, true)
-        SUI:Skin(AddFriendFrame.Border, true)
+        SUI:SkinPath("AddFriendFrame.Border", true)
         SUI:Skin(FriendsFrame, true)
-        SUI:Skin(FriendsFrame.NineSlice, true)
+        SUI:SkinPath("FriendsFrame.NineSlice", true)
         SUI:Skin(FriendsFrameInset, true)
-        SUI:Skin(FriendsFrameInset.NineSlice, true)
+        SUI:SkinPath("FriendsFrameInset.NineSlice", true)
         SUI:Skin(FriendsFriendsFrame, true)
-        SUI:Skin(FriendsFriendsFrame.Border, true)
+        SUI:SkinPath("FriendsFriendsFrame.Border", true)
         SUI:Skin(RecruitAFriendFrame, true)
-        SUI:Skin(RecruitAFriendFrame.RecruitList, true)
-        SUI:Skin(RecruitAFriendFrame.RecruitList.Header, true)
-        SUI:Skin(RecruitAFriendFrame.RecruitList.ScrollFrameInset, true)
-        SUI:Skin(RecruitAFriendFrame.RecruitList.ScrollFrameInset.NineSlice, true)
-        SUI:Skin(RecruitAFriendFrame.RewardClaiming, true)
-        SUI:Skin(RecruitAFriendFrame.RewardClaiming.Inset, true)
-        SUI:Skin(RecruitAFriendFrame.RewardClaiming.Inset.NineSlice, true)
+        SUI:SkinPath("RecruitAFriendFrame.RecruitList", true)
+        SUI:SkinPath("RecruitAFriendFrame.RecruitList.Header", true)
+        SUI:SkinPath("RecruitAFriendFrame.RecruitList.ScrollFrameInset", true)
+        SUI:SkinPath("RecruitAFriendFrame.RecruitList.ScrollFrameInset.NineSlice", true)
+        SUI:SkinPath("RecruitAFriendFrame.RewardClaiming", true)
+        SUI:SkinPath("RecruitAFriendFrame.RewardClaiming.Inset", true)
+        SUI:SkinPath("RecruitAFriendFrame.RewardClaiming.Inset.NineSlice", true)
         SUI:Skin(RecruitAFriendRecruitmentFrame, true)
-        SUI:Skin(RecruitAFriendRecruitmentFrame.Border, true)
+        SUI:SkinPath("RecruitAFriendRecruitmentFrame.Border", true)
         
         -- Handle Who Frame elements (may not exist in current version)
         local whoFrameListInset = _G["WhoFrameListInset"]
@@ -38,8 +38,8 @@ function Module:OnEnable()
             end
         end
         
-        SUI:Skin(FriendsFrameBattlenetFrame.BroadcastFrame, true)
-        SUI:Skin(FriendsFrameBattlenetFrame.BroadcastFrame.Border, true)
+        SUI:SkinPath("FriendsFrameBattlenetFrame.BroadcastFrame", true)
+        SUI:SkinPath("FriendsFrameBattlenetFrame.BroadcastFrame.Border", true)
 
         -- Tabs
         SUI:Skin(FriendsTabHeaderTab1, true)

@@ -1,29 +1,63 @@
-local Module = SUI:NewModule("Maps.Hide");
+local Module = SUI:NewModule("Maps.Hide")
 
 function Module:OnEnable()
     local db = SUI.db.profile.maps
-    if not (C_AddOns.IsAddOnLoaded("SexyMap")) then
-        if not db.date then
-            GameTimeFrame:UnregisterAllEvents()
-            GameTimeFrame:Hide()
-        end
-        if not db.tracking then
-            MinimapCluster.Tracking.Button:UnregisterAllEvents()
-            MinimapCluster.Tracking.Button:Hide()
-            MinimapCluster.Tracking.Background:Hide()
-        end
-        if not db.clock then
-            TimeManagerClockButton:Hide()
-            TimeManagerClockTicker:Hide()
+
+    local sexyMapLoaded = false
+    if C_AddOns and C_AddOns.IsAddOnLoaded then
+        sexyMapLoaded = C_AddOns.IsAddOnLoaded("SexyMap")
+    elseif IsAddOnLoaded then
+        sexyMapLoaded = IsAddOnLoaded("SexyMap")
+    end
+
+    if sexyMapLoaded then
+        return
+    end
+
+    local function hideFrame(frame, unregisterEvents)
+        if not frame then
+            return
         end
 
-        local Hide = CreateFrame("Frame")
-        Hide:RegisterEvent("ADDON_LOADED")
-        Hide:RegisterEvent("PLAYER_LOGIN")
-        Hide:RegisterEvent("PLAYER_ENTERING_WORLD")
-        Hide:RegisterEvent("VARIABLES_LOADED")
-        Hide:SetScript("OnEvent", function()
-            MinimapCluster.BorderTop:Hide(0)
-        end)
+        if unregisterEvents and frame.UnregisterAllEvents then
+            frame:UnregisterAllEvents()
+        end
+
+        if frame.Hide then
+            frame:Hide()
+        end
     end
+
+    local function hideMinimapElements()
+        if not db.date then
+            hideFrame(GameTimeFrame, true)
+        end
+
+        if not db.tracking then
+            local tracking = MinimapCluster and MinimapCluster.Tracking
+            if tracking then
+                hideFrame(tracking.Button, true)
+                hideFrame(tracking.Background)
+            end
+        end
+
+        if not db.clock then
+            hideFrame(TimeManagerClockButton)
+            hideFrame(TimeManagerClockTicker)
+        end
+
+        -- This border exists on some Retail minimap layouts, but not on Forever.
+        local minimapBorder = MinimapCluster and MinimapCluster.BorderTop
+        hideFrame(minimapBorder)
+    end
+
+    -- Run now and again after Blizzard's minimap modules finish loading.
+    hideMinimapElements()
+
+    local hide = CreateFrame("Frame")
+    hide:RegisterEvent("ADDON_LOADED")
+    hide:RegisterEvent("PLAYER_LOGIN")
+    hide:RegisterEvent("PLAYER_ENTERING_WORLD")
+    hide:RegisterEvent("VARIABLES_LOADED")
+    hide:SetScript("OnEvent", hideMinimapElements)
 end

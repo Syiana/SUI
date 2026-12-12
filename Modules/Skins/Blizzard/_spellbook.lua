@@ -8,9 +8,9 @@ function Module:OnEnable()
             -- Professions
             if name == "Blizzard_ProfessionsBook" then
                 SUI:Skin(ProfessionsBookFrame, true)
-                SUI:Skin(ProfessionsBookFrame.NineSlice, true)
+                SUI:SkinPath("ProfessionsBookFrame.NineSlice", true)
                 SUI:Skin(ProfessionsBookFrameInset, true)
-                SUI:Skin(ProfessionsBookFrameInset.NineSlice, true)
+                SUI:SkinPath("ProfessionsBookFrameInset.NineSlice", true)
                 SUI:Skin({
                     ProfessionsBookPage1,
                     ProfessionsBookPage2
@@ -18,30 +18,42 @@ function Module:OnEnable()
 
                 for i, v in pairs({
                     SecondaryProfession1Missing,
-                    SecondaryProfession1.missingText,
+                    SUI:GetFramePath("SecondaryProfession1.missingText"),
                     SecondaryProfession2Missing,
-                    SecondaryProfession2.missingText,
+                    SUI:GetFramePath("SecondaryProfession2.missingText"),
                     SecondaryProfession3Missing,
-                    SecondaryProfession3.missingText,
+                    SUI:GetFramePath("SecondaryProfession3.missingText"),
                 }) do
-                    v:SetVertexColor(0.8, 0.8, 0.8)
+                    if v and v.SetVertexColor then
+                        v:SetVertexColor(0.8, 0.8, 0.8)
+                    end
                 end
             end
 
             -- Spellbook
             if name == "Blizzard_PlayerSpells" then
                 SUI:Skin(PlayerSpellsFrame, true)
-                SUI:Skin(PlayerSpellsFrame.SpellBookFrame, true)
-                SUI:Skin(PlayerSpellsFrame.NineSlice, true)
+                SUI:SkinPath("PlayerSpellsFrame.SpellBookFrame", true)
+                SUI:SkinPath("PlayerSpellsFrame.NineSlice", true)
 
                 -- Tabs
-                SUI:Skin(PlayerSpellsFrame.SpellBookFrame.CategoryTabSystem.tabs[1], true)
-                SUI:Skin(PlayerSpellsFrame.SpellBookFrame.CategoryTabSystem.tabs[2], true)
-                PlayerSpellsFrame.SpellBookFrame.PagedSpellsFrame.PagingControls.PageText:SetVertexColor(0.8, 0.8, 0.8)
-                hooksecurefunc(SpellBookItemMixin, "UpdateVisuals", function(self)
-                    self.Name:SetTextColor(0.8, 0.8, 0.8)
-                    self.Button.Border:SetVertexColor(0.5, 0.5, 0.5)
-                end)
+                SUI:SkinPath("PlayerSpellsFrame.SpellBookFrame.CategoryTabSystem.tabs[1]", true)
+                SUI:SkinPath("PlayerSpellsFrame.SpellBookFrame.CategoryTabSystem.tabs[2]", true)
+                local pageText = SUI:GetFramePath("PlayerSpellsFrame.SpellBookFrame.PagedSpellsFrame.PagingControls.PageText")
+                if pageText and pageText.SetVertexColor then
+                    pageText:SetVertexColor(0.8, 0.8, 0.8)
+                end
+
+                if SpellBookItemMixin and SpellBookItemMixin.UpdateVisuals then
+                    hooksecurefunc(SpellBookItemMixin, "UpdateVisuals", function(item)
+                        if item.Name and item.Name.SetTextColor then
+                            item.Name:SetTextColor(0.8, 0.8, 0.8)
+                        end
+                        if item.Button and item.Button.Border and item.Button.Border.SetVertexColor then
+                            item.Button.Border:SetVertexColor(0.5, 0.5, 0.5)
+                        end
+                    end)
+                end
             end
         end)
     end

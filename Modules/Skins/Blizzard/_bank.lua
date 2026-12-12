@@ -3,7 +3,7 @@ local Module = SUI:NewModule("Skins.Bank");
 function Module:OnEnable()
     if (SUI:Color()) then
         SUI:Skin(BankFrame, true)
-        SUI:Skin(BankFrame.NineSlice, true)
+        SUI:SkinPath("BankFrame.NineSlice", true)
         
         -- Handle BankSlotsFrame (may not exist in current version)
         local bankSlotsFrame = _G["BankSlotsFrame"]

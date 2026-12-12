@@ -7,9 +7,9 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_GarrisonUI" then
                 SUI:Skin(GarrisonCapacitiveDisplayFrame, true)
-                SUI:Skin(GarrisonCapacitiveDisplayFrame.NineSlice, true)
+                SUI:SkinPath("GarrisonCapacitiveDisplayFrame.NineSlice", true)
                 SUI:Skin(GarrisonCapacitiveDisplayFrameInset, true)
-                SUI:Skin(GarrisonCapacitiveDisplayFrameInset.NineSlice, true)
+                SUI:SkinPath("GarrisonCapacitiveDisplayFrameInset.NineSlice", true)
             end
         end)
     end

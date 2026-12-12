@@ -105,7 +105,7 @@ function Buttons:OnEnable()
         end
 
         local button
-        if C_PetBattles.IsInBattle() then
+        if C_PetBattles and C_PetBattles.IsInBattle and C_PetBattles.IsInBattle() then
             if PetBattleFrame then
                 if id > NUM_BATTLE_PET_HOTKEYS then
                     return

@@ -7,8 +7,8 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_IslandsQueueUI" then
                 SUI:Skin(IslandsQueueFrame, true)
-                SUI:Skin(IslandsQueueFrame.NineSlice, true)
-                SUI:Skin(IslandsQueueFrame.ArtOverlayFrame, true)
+                SUI:SkinPath("IslandsQueueFrame.NineSlice", true)
+                SUI:SkinPath("IslandsQueueFrame.ArtOverlayFrame", true)
             end
         end)
     end

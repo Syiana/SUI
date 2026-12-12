@@ -7,11 +7,11 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_MacroUI" then
                 SUI:Skin(MacroFrame, true)
-                SUI:Skin(MacroFrame.NineSlice, true)
+                SUI:SkinPath("MacroFrame.NineSlice", true)
                 SUI:Skin(MacroFrameInset, true)
-                SUI:Skin(MacroFrameInset.NineSlice, true)
+                SUI:SkinPath("MacroFrameInset.NineSlice", true)
                 SUI:Skin(MacroFrameTextBackground, true)
-                SUI:Skin(MacroFrameTextBackground.NineSlice, true)
+                SUI:SkinPath("MacroFrameTextBackground.NineSlice", true)
                 SUI:Skin({
                     MacroButtonScrollFrameTop,
                     MacroButtonScrollFrameMiddle,

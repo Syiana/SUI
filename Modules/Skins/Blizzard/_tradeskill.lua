@@ -7,7 +7,7 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_TradeSkillUI" then
                 SUI:Skin(TradeSkillFrame, true)
-                SUI:Skin(TradeSkillFrame.NineSlice, true)
+                SUI:SkinPath("TradeSkillFrame.NineSlice", true)
             end
         end)
     end

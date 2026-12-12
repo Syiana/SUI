@@ -7,11 +7,11 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_EncounterJournal" then
                 SUI:Skin(EncounterJournal, true)
-                SUI:Skin(EncounterJournal.NineSlice, true)
+                SUI:SkinPath("EncounterJournal.NineSlice", true)
                 SUI:Skin(EncounterJournalInset, true)
-                SUI:Skin(EncounterJournalInset.NineSlice, true)
+                SUI:SkinPath("EncounterJournalInset.NineSlice", true)
                 SUI:Skin(EncounterJournalNavBar, true)
-                SUI:Skin(EncounterJournalNavBar.overlay, true)
+                SUI:SkinPath("EncounterJournalNavBar.overlay", true)
 
                 -- Tabs
                 SUI:Skin(EncounterJournalMonthlyActivitiesTab, true)

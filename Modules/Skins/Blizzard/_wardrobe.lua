@@ -7,13 +7,13 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_Collections" or name == "Blizzard_Wardrobe" then
                 SUI:Skin(WardrobeCollectionFrame, true)
-                SUI:Skin(WardrobeCollectionFrame.ItemsCollectionFrame, true)
-                SUI:Skin(WardrobeCollectionFrame.ItemsCollectionFrame.NineSlice, true)
-                SUI:Skin(WardrobeCollectionFrame.SetsCollectionFrame, true)
-                SUI:Skin(WardrobeCollectionFrame.SetsCollectionFrame.LeftInset, true)
-                SUI:Skin(WardrobeCollectionFrame.SetsCollectionFrame.LeftInset.NineSlice, true)
-                SUI:Skin(WardrobeCollectionFrame.SetsCollectionFrame.RightInset, true)
-                SUI:Skin(WardrobeCollectionFrame.SetsCollectionFrame.RightInset.NineSlice, true)
+                SUI:SkinPath("WardrobeCollectionFrame.ItemsCollectionFrame", true)
+                SUI:SkinPath("WardrobeCollectionFrame.ItemsCollectionFrame.NineSlice", true)
+                SUI:SkinPath("WardrobeCollectionFrame.SetsCollectionFrame", true)
+                SUI:SkinPath("WardrobeCollectionFrame.SetsCollectionFrame.LeftInset", true)
+                SUI:SkinPath("WardrobeCollectionFrame.SetsCollectionFrame.LeftInset.NineSlice", true)
+                SUI:SkinPath("WardrobeCollectionFrame.SetsCollectionFrame.RightInset", true)
+                SUI:SkinPath("WardrobeCollectionFrame.SetsCollectionFrame.RightInset.NineSlice", true)
                 SUI:Skin({
                     WardrobeCollectionFrameScrollFrameScrollBarBottom,
                     WardrobeCollectionFrameScrollFrameScrollBarMiddle,

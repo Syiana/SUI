@@ -7,8 +7,8 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_AlliedRacesUI" then
                 SUI:Skin(AlliedRacesFrame, true)
-                SUI:Skin(AlliedRacesFrame.NineSlice, true)
-                SUI:Skin(AlliedRacesFrameInset.NineSlice, true)
+                SUI:SkinPath("AlliedRacesFrame.NineSlice", true)
+                SUI:SkinPath("AlliedRacesFrameInset.NineSlice", true)
             end
         end)
     end

@@ -1,6 +1,11 @@
 local Module = SUI:NewModule("General.BagIlvl");
 
 function Module:OnEnable()
+    local getItemInfo = (C_Item and C_Item.GetItemInfo) or _G.GetItemInfo
+    local getItemInfoInstant = (C_Item and C_Item.GetItemInfoInstant) or _G.GetItemInfoInstant
+    local getItemQualityColor = (C_Item and C_Item.GetItemQualityColor) or _G.GetItemQualityColor
+    if not getItemInfo then return end
+
     local db = SUI.db.profile.general.display.ilvl
 
     if (db) then
@@ -22,11 +27,17 @@ function Module:OnEnable()
 
                     local itemLink = GetMerchantItemLink(index)
                     if itemLink then
-                        local _, _, quality, itemlevel, _, _, _, _, _, _, _, itemClassID = GetItemInfo(itemLink)
+                        local _, _, quality, itemlevel, _, _, _, _, _, _, _, itemClassID = getItemInfo(itemLink)
                         if (itemlevel and itemlevel > 1) and (quality and quality > 1) and
                             (itemClassID == LE_ITEM_CLASS_WEAPON or itemClassID == LE_ITEM_CLASS_ARMOR) then
-                            local _, _, _, color = C_Item.GetItemQualityColor(quality)
-                            button.text:SetFormattedText('|c%s%s|r', color, itemlevel or '?')
+                            local color
+                            if getItemQualityColor then
+                                local _, _, _, hex = getItemQualityColor(quality)
+                                color = hex
+                            end
+                            if color then
+                                button.text:SetFormattedText('|c%s%s|r', color, itemlevel or '?')
+                            end
                         end
                     end
                 end
@@ -36,17 +47,19 @@ function Module:OnEnable()
         hooksecurefunc("MerchantFrame_UpdateMerchantInfo", MerchantItemlevel)
 
         function CreateItemLevelString(button)
+            if button.levelString then return end
             button.levelString = button:CreateFontString(nil, "OVERLAY")
             button.levelString:SetFont(STANDARD_TEXT_FONT, 13, "OUTLINE")
             button.levelString:SetPoint("CENTER", button, "BOTTOM", 0, 8)
         end
 
         function CheckContainerItems(item)
-            local _, _, _, equipLoc, _, itemClass, itemSubClass = C_Item.GetItemInfoInstant(item:GetItemID())
+            if not getItemInfoInstant or not Enum or not Enum.ItemClass then return false end
+            local _, _, _, equipLoc, _, itemClass, itemSubClass = getItemInfoInstant(item:GetItemID())
             return (
                 itemClass == Enum.ItemClass.Weapon or
                     itemClass == Enum.ItemClass.Armor or
-                    (itemClass == Enum.ItemClass.Gem and itemSubClass == Enum.ItemGemSubclass.Artifactrelic)
+                    (Enum.ItemClass.Gem and itemClass == Enum.ItemClass.Gem and Enum.ItemGemSubclass and itemSubClass == Enum.ItemGemSubclass.Artifactrelic)
                 )
         end
 
@@ -57,15 +70,25 @@ function Module:OnEnable()
                 local itemID = item:GetItemID()
                 local link = item:GetItemLink()
                 local quality = item:GetItemQuality()
-                local _, _, _, equipLoc, _, itemClass, itemSubClass = C_Item.GetItemInfoInstant(itemID)
-                local minLevel = link and select(5, C_Item.GetItemInfo(link or itemID))
+                local _, _, _, equipLoc, _, itemClass, itemSubClass
+                if getItemInfoInstant then
+                    _, _, _, equipLoc, _, itemClass, itemSubClass = getItemInfoInstant(itemID)
+                end
+                CreateItemLevelString(button)
                 if not item:GetCurrentItemLevel() then
                     button.levelString:Hide()
                 else
-                    CreateItemLevelString(button)
-                    local _, _, _, hex = C_Item.GetItemQualityColor(quality)
-                    button.levelString:SetFormattedText('|c%s%s|r', hex, item:GetCurrentItemLevel() or '?')
-                    button.levelString:Show()
+                    local hex
+                    if getItemQualityColor then
+                        local _, _, _, color = getItemQualityColor(quality)
+                        hex = color
+                    end
+                    if hex then
+                        button.levelString:SetFormattedText('|c%s%s|r', hex, item:GetCurrentItemLevel() or '?')
+                        button.levelString:Show()
+                    else
+                        button.levelString:Hide()
+                    end
                 end
             end)
         end
@@ -86,7 +109,7 @@ function Module:OnEnable()
                     UpdateContainerButton(button, bag)
                 end
             end)
-        else
+        elseif ContainerFrameCombinedBags and ContainerFrameContainer and ContainerFrameContainer.ContainerFrames then
             local update = function(frame)
                 for _, itemButton in frame:EnumerateValidItems() do
                     UpdateContainerButton(itemButton, itemButton:GetBagID(), itemButton:GetID())

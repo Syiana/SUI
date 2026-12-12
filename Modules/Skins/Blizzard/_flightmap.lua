@@ -7,8 +7,8 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_FlightMap" then
                 SUI:Skin(FlightMapFrame, true)
-                SUI:Skin(FlightMapFrame.BorderFrame, true)
-                SUI:Skin(FlightMapFrame.BorderFrame.NineSlice, true)
+                SUI:SkinPath("FlightMapFrame.BorderFrame", true)
+                SUI:SkinPath("FlightMapFrame.BorderFrame.NineSlice", true)
             end
         end)
     end

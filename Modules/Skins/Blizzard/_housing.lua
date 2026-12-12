@@ -7,7 +7,7 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_HousingDashboard" then
                 SUI:Skin(HousingDashboardFrame, true)
-                SUI:Skin(HousingDashboardFrame.NineSlice, true)
+                SUI:SkinPath("HousingDashboardFrame.NineSlice", true)
                 SUI:Skin({
                     HousingDashboardFrameScrollFrameScrollBarBottom,
                     HousingDashboardFrameScrollFrameScrollBarMiddle,

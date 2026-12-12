@@ -1,7 +1,8 @@
 local Module = SUI:NewModule("General.Editmode");
 
 function Module:OnEnable()
-    local LEM = LibStub('LibEditMode')
+    local LEM = LibStub('LibEditMode', true)
+    if not LEM then return end -- clients without Edit Mode do not load the lib
 
     local db = {
         statsframe = SUI.db.profile.edit.statsframe,

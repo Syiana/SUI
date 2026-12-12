@@ -7,7 +7,7 @@ function Module:OnEnable()
         f:SetScript("OnEvent", function(self, event, name)
             if name == "Blizzard_ScrappingMachineUI" then
                 SUI:Skin(ScrappingMachineFrame, true)
-                SUI:Skin(ScrappingMachineFrame.NineSlice, true)
+                SUI:SkinPath("ScrappingMachineFrame.NineSlice", true)
             end
         end)
     end
