@@ -43,7 +43,7 @@ function Module:OnEnable()
                 border:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 1, -1)
                 b.border = border
 
-                local back = CreateFrame("Frame", nil, b.parent, "BackdropTemplate")
+                local back = SUI:GuardBackdrop(CreateFrame("Frame", nil, b.parent, "BackdropTemplate"))
                 back:SetPoint("TOPLEFT", b, "TOPLEFT", -4, 4)
                 back:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", 4, -4)
                 back:SetFrameLevel(frame:GetFrameLevel() - 1)

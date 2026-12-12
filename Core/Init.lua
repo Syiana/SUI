@@ -30,6 +30,22 @@ function SUI:GetClassColor(class)
     return ok and color or nil
 end
 
+-- Blizzard's backdrop code does arithmetic on GetWidth()/GetHeight(). Both are secret numbers for a frame whose
+-- anchoring is secret, and run tainted by SUI that throws on every resize. Call this before SetBackdrop on a
+-- BackdropTemplate frame anchored to a Blizzard frame: the texture update waits until the size is readable again.
+local function setupBackdropCoordinates(self)
+    if canaccessvalue and (not canaccessvalue(self:GetWidth()) or not canaccessvalue(self:GetHeight())) then
+        return
+    end
+
+    BackdropTemplateMixin.SetupTextureCoordinates(self)
+end
+
+function SUI:GuardBackdrop(frame)
+    frame.SetupTextureCoordinates = setupBackdropCoordinates
+    return frame
+end
+
 C_AddOns.DisableAddOn('LortiUI')
 C_AddOns.DisableAddOn('UberUI')
 

@@ -521,7 +521,7 @@ function Module:OnEnable()
         border:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 1, -1)
         icon.border = border
 
-        local back = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+        local back = SUI:GuardBackdrop(CreateFrame("Frame", nil, parent, "BackdropTemplate"))
         back:SetPoint("TOPLEFT", icon, "TOPLEFT", -4, 4)
         back:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 4, -4)
         back:SetFrameLevel(frame:GetFrameLevel() - 1)

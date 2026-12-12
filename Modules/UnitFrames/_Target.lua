@@ -138,7 +138,7 @@ function Module:OnEnable()
                             bottom = 4,
                         },
                     }
-                    local back = CreateFrame("Frame", nil, aura, "BackdropTemplate")
+                    local back = SUI:GuardBackdrop(CreateFrame("Frame", nil, aura, "BackdropTemplate"))
                     back:SetPoint("TOPLEFT", aura, "TOPLEFT", -4, 4)
                     back:SetPoint("BOTTOMRIGHT", aura, "BOTTOMRIGHT", 4, -4)
                     back:SetFrameLevel(aura:GetFrameLevel() - 1)
