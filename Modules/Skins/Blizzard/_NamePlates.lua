@@ -13,10 +13,21 @@ local function paint(texture)
     texture:SetVertexColor(unpack(SUI:Color(0.15)))
 end
 
--- The selection border is tinted white/orange by Blizzard (target/focus); only the gold of its atlas is taken away.
-local function desaturate(texture)
-    if texture and texture.SetDesaturated then
+-- The selection border is tinted white (target) or orange (focus) by Blizzard. The target border is painted dark like the
+-- rest of the theme, the focus border keeps its colour so that it stays recognisable.
+local function darken(texture)
+    if not texture or not texture.SetVertexColor then
+        return
+    end
+    if texture.SetDesaturated then
         texture:SetDesaturated(true)
+    end
+    local r, g, b = 1, 1, 1
+    if texture.GetVertexColor then
+        r, g, b = texture:GetVertexColor()
+    end
+    if r and r > 0.9 and g > 0.9 and b > 0.9 then
+        texture:SetVertexColor(unpack(SUI:Color(0.15)))
     end
 end
 
@@ -24,10 +35,10 @@ local function skinSelection(owner)
     if owner and type(owner.UpdateSelectionBorder) == "function" and not owner.suiSelectionHooked then
         owner.suiSelectionHooked = true
         hooksecurefunc(owner, "UpdateSelectionBorder", function(self)
-            desaturate(self.selectedBorder)
+            darken(self.selectedBorder)
         end)
     end
-    desaturate(owner and owner.selectedBorder)
+    darken(owner and owner.selectedBorder)
 end
 
 local function skinNamePlate(unit)

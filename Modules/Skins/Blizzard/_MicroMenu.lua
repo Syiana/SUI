@@ -12,6 +12,25 @@ local BAG_BUTTONS = {
     "KeyRingButton",
 }
 
+-- The dividers between the buttons are pooled NineSlice frames; their textures are regions of those frames.
+local function paintDividers(bar)
+    for _, poolName in ipairs({ "HorizontalDividersPool", "VerticalDividersPool" }) do
+        local pool = bar[poolName]
+        if pool and pool.EnumerateActive then
+            for divider in pool:EnumerateActive() do
+                for _, region in ipairs({ divider:GetRegions() }) do
+                    if region.GetObjectType and region:GetObjectType() == "Texture" and region.SetVertexColor then
+                        if region.SetDesaturated then
+                            region:SetDesaturated(true)
+                        end
+                        region:SetVertexColor(unpack(SUI:Color(0.15)))
+                    end
+                end
+            end
+        end
+    end
+end
+
 local function paint(texture)
     if not texture or not texture.SetVertexColor then
         return
@@ -49,6 +68,10 @@ function Module:OnEnable()
     -- Bag bar: bar art plus the frame of every bag slot
     if BagsBar then
         SUI:Skin(BagsBar, true)
+        paintDividers(BagsBar)
+        if type(BagsBar.UpdateDividers) == "function" then
+            hooksecurefunc(BagsBar, "UpdateDividers", paintDividers)
+        end
     end
 
     local seen = {}

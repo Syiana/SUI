@@ -2,6 +2,15 @@ local Module = SUI:NewModule("Skins.UnitFrames");
 
 function Module:OnEnable()
     if (SUI:Color()) then
+        -- level badge on the player portrait (Forever draws it as a gold ringed circle; hidden on retail)
+        local levelCircle = SUI:GetFramePath("PlayerFrame.PlayerFrameContent.PlayerFrameContentMain.LevelBackgroundCircle")
+        if levelCircle and levelCircle.SetVertexColor then
+            if levelCircle.SetDesaturated then
+                levelCircle:SetDesaturated(true)
+            end
+            levelCircle:SetVertexColor(unpack(SUI:Color(0.15)))
+        end
+
         local function enumerateFrames(frame)
             if not frame then
                 return {}
