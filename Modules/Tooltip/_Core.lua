@@ -180,7 +180,7 @@ function Module:OnEnable()
         end
 
         local function GetTooltipUnit(self)
-            if WorldFrame and WorldFrame:IsMouseMotionFocus() then
+            if WorldFrame and WorldFrame.IsMouseMotionFocus and WorldFrame:IsMouseMotionFocus() then
                 local mouseoverExists = UnitExists("mouseover")
                 if canaccessvalue(mouseoverExists) and mouseoverExists then
                     return UnitName("mouseover"), "mouseover"
@@ -346,9 +346,15 @@ function Module:OnEnable()
 
         --GameTooltipStatusBar:SetStatusBarColor()
         hooksecurefunc(GameTooltipStatusBar, "SetStatusBarColor", SetStatusBarColor)
+        -- Classic Era has no tooltip data API (TooltipDataProcessor); there the tooltip scripts still fire
+        local hasTooltipData = TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum.TooltipDataType
+
         --OnTooltipSetUnit
-        TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, OnTooltipSetUnit)
-        --GameTooltip:HookScript("OnTooltipSetUnit", OnTooltipSetUnit)
+        if hasTooltipData then
+            TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, OnTooltipSetUnit)
+        else
+            GameTooltip:HookScript("OnTooltipSetUnit", OnTooltipSetUnit)
+        end
 
         --loop over menues
         local menues = {
@@ -415,8 +421,18 @@ function Module:OnEnable()
         end
 
         -- Register tooltip callbacks
-        TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Macro, OnMacroTooltipSetSpell)
-        TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, OnTooltipSetSpell)
+        if hasTooltipData then
+            TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Macro, OnMacroTooltipSetSpell)
+            TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, OnTooltipSetSpell)
+        else
+            local function OnLegacyTooltipSetSpell(self)
+                local _, spellID = self:GetSpell()
+                TooltipAddSpellID(self, spellID)
+            end
+
+            GameTooltip:HookScript("OnTooltipSetSpell", OnLegacyTooltipSetSpell)
+            ItemRefTooltip:HookScript("OnTooltipSetSpell", OnLegacyTooltipSetSpell)
+        end
         -- Note: UnitAura callback disabled due to secret value errors in secure contexts
     end
 

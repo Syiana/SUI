@@ -22,17 +22,24 @@ function Module:OnEnable()
             self.Icon:SetSize(16, 16)
             self.Icon:ClearAllPoints()
             self.Icon:SetPoint("TOPLEFT", FocusFrameSpellBar, "TOPLEFT", -20, 2)
-            self.BorderShield:ClearAllPoints()
-            self.BorderShield:SetPoint("CENTER", self.Icon, "CENTER", 0, -2.5)
+            -- the classic clients' shield is part of the border art and the bar has no TextBorder
+            if not self.classicStyleCastBar then
+                self.BorderShield:ClearAllPoints()
+                self.BorderShield:SetPoint("CENTER", self.Icon, "CENTER", 0, -2.5)
+            end
             self:SetSize(150, 12)
-            self.TextBorder:ClearAllPoints()
-            self.TextBorder:SetAlpha(0)
+            if self.TextBorder then
+                self.TextBorder:ClearAllPoints()
+                self.TextBorder:SetAlpha(0)
+            end
             self.Text:ClearAllPoints()
             self.Text:SetPoint("TOP", self, "TOP", 0, 2.5)
             self.Text:SetFont(STANDARD_TEXT_FONT, 11, "OUTLINE")
             if SUI:Color() then
                 self.Border:SetVertexColor(unpack(SUI:Color(0.15)))
-                self.Background:SetVertexColor(unpack(SUI:Color(0.15)))
+                if self.Background then
+                    self.Background:SetVertexColor(unpack(SUI:Color(0.15)))
+                end
             end
 
             if not db.icon then

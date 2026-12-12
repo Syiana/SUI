@@ -153,6 +153,11 @@ function Module:OnEnable()
         local isActive = false
         local queueResetPending = false
 
+        -- Classic Era has no arenas and therefore no C_PvP.IsArena
+        local function IsArena()
+            return C_PvP and C_PvP.IsArena and C_PvP.IsArena()
+        end
+
         local function ShowAFKScreen()
             if isActive then return end
             MoveViewRightStart(0.1)
@@ -190,7 +195,7 @@ function Module:OnEnable()
 
         local OnEvent = function(self, event, unit)
             if event == "PLAYER_FLAGS_CHANGED" then
-                local isArena, isRegistered = C_PvP.IsArena()
+                local isArena = IsArena()
                 if unit == "player" then
                     local isAFK = UnitIsAFK(unit)
                     local isDead = UnitIsDead(unit)
@@ -218,14 +223,15 @@ function Module:OnEnable()
         AFKPanel:SetScript("OnEvent", OnEvent)
         AFKPanel:SetScript("OnShow", function(self)
             UIParent:SetAlpha(0);
-            PartyFrame:Hide()
-            CompactRaidFrameContainer:Hide()
+            -- the retail party/raid containers are missing on some classic clients
+            if PartyFrame then PartyFrame:Hide() end
+            if CompactRaidFrameContainer then CompactRaidFrameContainer:Hide() end
         end)
 
         AFKPanel:SetScript("OnHide", function(self)
             UIFrameFadeOut(UIParent, 0.5, 0, 1)
-            PartyFrame:Show()
-            CompactRaidFrameContainer:Show()
+            if PartyFrame then PartyFrame:Show() end
+            if CompactRaidFrameContainer then CompactRaidFrameContainer:Show() end
         end)
 
         local leaveAFK = CreateFrame("Frame")
@@ -249,7 +255,7 @@ function Module:OnEnable()
                     queueResetPending = false
                     return
                 end
-                local isArena = C_PvP.IsArena()
+                local isArena = IsArena()
                 local isAFK = UnitIsAFK("player")
                 local isDead = UnitIsDead("player")
                 if canaccessvalue(isAFK) and isAFK and not (canaccessvalue(isDead) and isDead) and

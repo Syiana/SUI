@@ -7,7 +7,8 @@ function Module:OnEnable()
         db = cosmetic.talkinghead
     end
 
-    if not db then
+    -- the talking head only exists on retail
+    if not db and TalkingHeadFrame then
         hooksecurefunc(TalkingHeadFrame, "PlayCurrent", function()
             TalkingHeadFrame:Hide()
         end)
