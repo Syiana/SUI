@@ -1,7 +1,7 @@
 local Module = SUI:NewModule("Skins.NamePlates");
 
--- The level badge and the selection highlight of Blizzard's nameplates (gold on Forever). The health bar itself is
--- styled by NamePlates.Core.
+-- The bevelled frame around the health bar (healthBar.bgTexture), the level badge and the selection highlight of Blizzard's
+-- nameplates (silver/gold on Forever). The bar fill itself is styled by NamePlates.Core.
 
 local function paint(texture)
     if not texture or not texture.SetVertexColor then
@@ -24,9 +24,12 @@ local function darken(texture)
     end
     local r, g, b = 1, 1, 1
     if texture.GetVertexColor then
-        r, g, b = texture:GetVertexColor()
+        local cr, cg, cb = texture:GetVertexColor()
+        if cr then
+            r, g, b = cr, cg, cb
+        end
     end
-    if r and r > 0.9 and g > 0.9 and b > 0.9 then
+    if r > 0.9 and g > 0.9 and b > 0.9 then
         texture:SetVertexColor(unpack(SUI:Color(0.15)))
     end
 end
@@ -35,9 +38,11 @@ local function skinSelection(owner)
     if owner and type(owner.UpdateSelectionBorder) == "function" and not owner.suiSelectionHooked then
         owner.suiSelectionHooked = true
         hooksecurefunc(owner, "UpdateSelectionBorder", function(self)
+            paint(self.bgTexture)
             darken(self.selectedBorder)
         end)
     end
+    paint(owner and owner.bgTexture)
     darken(owner and owner.selectedBorder)
 end
 
