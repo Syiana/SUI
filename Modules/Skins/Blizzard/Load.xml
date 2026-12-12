@@ -34,7 +34,9 @@
   <Include file='_Mail.lua' />
   <Include file='_Map.lua' />
   <Include file='_Merchant.lua' />
+  <Include file='_MicroMenu.lua' />
   <Include file='_Minimap.lua' />
+  <Include file='_NamePlates.lua' />
   <Include file='_Petition.lua' />
   <Include file='_Professions.lua' />
   <Include file='_Pvpui.lua' />
