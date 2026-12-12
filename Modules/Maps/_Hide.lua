@@ -39,6 +39,20 @@ function Module:OnEnable()
                 hideFrame(tracking.Button, true)
                 hideFrame(tracking.Background)
             end
+
+            -- Classic Era: a single MiniMapTracking frame (Blizzard_Minimap/Classic/MinimapTracking_Simple.xml) that
+            -- Blizzard re-shows on every MINIMAP_UPDATE_TRACKING
+            if MiniMapTracking then
+                hideFrame(MiniMapTracking)
+                if not MiniMapTracking.SUIHideHooked then
+                    MiniMapTracking.SUIHideHooked = true
+                    MiniMapTracking:HookScript("OnShow", function(self)
+                        if not db.tracking then
+                            self:Hide()
+                        end
+                    end)
+                end
+            end
         end
 
         if not db.clock then

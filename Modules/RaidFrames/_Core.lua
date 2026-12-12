@@ -112,7 +112,17 @@ function Module:OnEnable()
 		end
 
 		-- Hide Titles
-		CompactPartyFrameTitle:Hide()
+		if CompactPartyFrameTitle then
+			CompactPartyFrameTitle:Hide()
+		elseif CompactPartyFrame_Generate then
+			-- Classic Era: CompactPartyFrame is only generated once raid-style party frames are needed
+			-- (Blizzard_CompactRaidFrameContainer.lua:243), so hide the title when it appears
+			hooksecurefunc("CompactPartyFrame_Generate", function()
+				if CompactPartyFrameTitle then
+					CompactPartyFrameTitle:Hide()
+				end
+			end)
+		end
 
 		-- Update PartyFrame Size
 		if (db.size) then

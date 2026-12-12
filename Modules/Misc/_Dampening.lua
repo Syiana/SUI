@@ -6,6 +6,11 @@ function Module:OnEnable()
         return
     end
 
+    -- Classic Era: no arena, so no dampening
+    if SUI.Client.classic then
+        return
+    end
+
     -- Dampening is an arena widget. Forever does not expose every arena UI API.
     if not (C_Spell and C_Spell.GetSpellInfo
         and C_UIWidgetManager and C_UIWidgetManager.GetTopCenterWidgetSetID

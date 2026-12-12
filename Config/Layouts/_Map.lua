@@ -98,4 +98,11 @@ function Layout:OnEnable()
             }
         },
     }
+
+    -- Classic Era has no ExpansionLandingPageMinimapButton
+    if SUI.Client.classic then
+        for _, row in ipairs(Layout.layout.rows) do
+            row.expansionbutton = nil
+        end
+    end
 end

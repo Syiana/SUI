@@ -129,4 +129,22 @@ function Layout:OnEnable()
             }
         },
     }
+
+    -- Classic Era has no arena (dampening, surrender), no Loss of Control frame and no dragonflying
+    if SUI.Client.classic then
+        local hiddenControls = { 'dampening', 'surrender', 'losecontrol', 'dragonflying' }
+        local rows = {}
+
+        for _, row in ipairs(Layout.layout.rows) do
+            for _, key in ipairs(hiddenControls) do
+                row[key] = nil
+            end
+
+            if next(row) then
+                rows[#rows + 1] = row
+            end
+        end
+
+        Layout.layout.rows = rows
+    end
 end

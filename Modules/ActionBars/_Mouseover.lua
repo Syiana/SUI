@@ -34,6 +34,21 @@ function Module:OnEnable()
         "MainMenuMicroButton",
     }
 
+    -- Classic Era: MicroMenu holds these buttons (Blizzard_MicroMenu/Vanilla/MicroMenuContainerOverrides.lua)
+    if SUI.Client.classic then
+        MICRO_BUTTONS = {
+            "CharacterMicroButton",
+            "SpellbookMicroButton",
+            "TalentMicroButton",
+            "QuestLogMicroButton",
+            "SocialsMicroButton",
+            "GuildMicroButton",
+            "WorldMapMicroButton",
+            "MainMenuMicroButton",
+            "HelpMicroButton",
+        }
+    end
+
     local BAG_BUTTONS = {
         "MainMenuBarBackpackButton",
         "BagBarExpandToggle",
@@ -300,7 +315,7 @@ function Module:OnEnable()
             MicroMenu:SetAlpha(alpha)
         elseif actionbar == "bagbar" then
             BagsBar:SetAlpha(alpha)
-        elseif actionbar == "expansionbutton" then
+        elseif actionbar == "expansionbutton" and ExpansionLandingPageMinimapButton then
             ExpansionLandingPageMinimapButton:SetAlpha(alpha)
         end
     end
@@ -460,11 +475,11 @@ function Module:OnEnable()
         elseif actionbar == "micromenu" then --micromenu
             local ABtimer11
             for i = 1, #MICRO_BUTTONS do
-                if not MouseoverDefaultBars:IsHooked(_G[MICRO_BUTTONS[i]], "OnEnter") then
+                if _G[MICRO_BUTTONS[i]] and not MouseoverDefaultBars:IsHooked(_G[MICRO_BUTTONS[i]], "OnEnter") then
                     MouseoverDefaultBars:SecureHookScript(_G[MICRO_BUTTONS[i]], "OnEnter",
                         function() MouseoverDefaultBars:CancelTimer(ABtimer11); MouseoverDefaultBars:Alpha(actionbar, 1) end)
                 end
-                if not MouseoverDefaultBars:IsHooked(_G[MICRO_BUTTONS[i]], "OnLeave") then
+                if _G[MICRO_BUTTONS[i]] and not MouseoverDefaultBars:IsHooked(_G[MICRO_BUTTONS[i]], "OnLeave") then
                     MouseoverDefaultBars:SecureHookScript(_G[MICRO_BUTTONS[i]], "OnLeave",
                         function() ABtimer11 = MouseoverDefaultBars:ScheduleTimer(function() MouseoverDefaultBars:Alpha(actionbar
                                     , 0)
@@ -475,11 +490,11 @@ function Module:OnEnable()
         elseif actionbar == "bagbar" then --bagbar
             local ABtimer12
             for i = 1, #BAG_BUTTONS do
-                if not MouseoverDefaultBars:IsHooked(_G[BAG_BUTTONS[i]], "OnEnter") then
+                if _G[BAG_BUTTONS[i]] and not MouseoverDefaultBars:IsHooked(_G[BAG_BUTTONS[i]], "OnEnter") then
                     MouseoverDefaultBars:SecureHookScript(_G[BAG_BUTTONS[i]], "OnEnter",
                         function() MouseoverDefaultBars:CancelTimer(ABtimer12); MouseoverDefaultBars:Alpha(actionbar, 1) end)
                 end
-                if not MouseoverDefaultBars:IsHooked(_G[BAG_BUTTONS[i]], "OnLeave") then
+                if _G[BAG_BUTTONS[i]] and not MouseoverDefaultBars:IsHooked(_G[BAG_BUTTONS[i]], "OnLeave") then
                     MouseoverDefaultBars:SecureHookScript(_G[BAG_BUTTONS[i]], "OnLeave",
                         function() ABtimer12 = MouseoverDefaultBars:ScheduleTimer(function() MouseoverDefaultBars:Alpha(actionbar
                                     , 0)
@@ -487,7 +502,7 @@ function Module:OnEnable()
                         end)
                 end
             end
-        elseif actionbar == "expansionbutton" then --minimap expansionbutton
+        elseif actionbar == "expansionbutton" and ExpansionLandingPageMinimapButton then --minimap expansionbutton
             local ABtimer13
             if not MouseoverDefaultBars:IsHooked(_G["ExpansionLandingPageMinimapButton"], "OnEnter") then
                 MouseoverDefaultBars:SecureHookScript(_G["ExpansionLandingPageMinimapButton"], "OnEnter",

@@ -70,6 +70,15 @@ function Module:OnEnable()
 
 			-- change back and forth from flush <-> discrete
 			local mode = container.groupMode                  -- groupMode changes after _SetGroupMode calls
+			if SUI.Client.classic then
+				-- Classic Era: the global setter does not exist, the container method is the same call
+				-- (Blizzard_CompactRaidFrameContainer.lua:80)
+				if mode then
+					container:SetGroupMode(t[mode])
+					container:SetGroupMode(mode)
+				end
+				return
+			end
 			CompactRaidFrameContainer_SetGroupMode(container, t[mode]) -- forth
 			CompactRaidFrameContainer_SetGroupMode(container, mode) -- back
 		end
@@ -82,7 +91,10 @@ function Module:OnEnable()
 	end
 
 	-- sets the USE_RAID_STYLE_PARTY_FRAMES CVar
-	SetCVar("useCompactPartyFrames", 1)
+	-- (Classic Era has no such CVar)
+	if GetCVar("useCompactPartyFrames") ~= nil then
+		SetCVar("useCompactPartyFrames", 1)
+	end
 
 	-- maybe disable the option to show party frames since we can't hide the raid frames anymore
 	--CompactUnitFrameProfilesRaidStylePartyFrames:Disable()
