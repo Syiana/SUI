@@ -248,6 +248,59 @@ function concealDock()
     fadeElements(elements, "out")
 end
 
+-- The alpha of the dock, the tabs and their button frames is SUI's. Blizzard fades the same tabs through
+-- FCF_FadeInChatFrame -> UIFrameFade, and that fade can carry secret alpha values, which UIFrameFade_OnUpdate
+-- cannot do arithmetic on while it runs tainted by SUI ("arithmetic on field 'endAlpha' (a secret number value)").
+local function ownedDockAlpha(target)
+    if target == GeneralDockManager then
+        return 1
+    end
+
+    local alpha
+    eachKnownFrame(function(frame)
+        if alpha then
+            return
+        end
+
+        if frame.buttonFrame == target then
+            alpha = 1
+        elseif tabForFrame(frame) == target then
+            alpha = Style.db.dock.fade.enabled and activeTabAlpha(frame) or 1
+        end
+    end)
+
+    return alpha
+end
+
+local function dropBlizzardFade(target, fadeInfo)
+    if not target or not fadeInfo or (canaccessvalue and not canaccessvalue(target)) then
+        return
+    end
+
+    local alpha = ownedDockAlpha(target)
+    if not alpha then
+        return
+    end
+
+    local secret = canaccessvalue and (not canaccessvalue(fadeInfo.startAlpha) or not canaccessvalue(fadeInfo.endAlpha))
+    if not secret and not Style.db.dock.fade.enabled then
+        return
+    end
+
+    UIFrameFadeRemoveFrame(target)
+
+    -- a plain value takes the secret alpha off the frame again
+    if secret and not Style:IsFading(target) then
+        target:SetAlpha(alpha)
+    end
+end
+
+function Style:EnableFadeGuard()
+    if _G.UIFrameFade and _G.UIFrameFadeRemoveFrame then
+        Style:SecureHook("UIFrameFade", dropBlizzardFade)
+    end
+end
+
 local function syncFrameButtons(frame)
     if not frame or not frame:IsShown() then
         return
@@ -483,6 +536,7 @@ function Style:OnEnable()
         lockTabRefresh = false
     end)
 
+    Style:EnableFadeGuard()
     Style:EnableDispatcher()
     Style:EnableDragHook()
     Style:EnableAlerts()
