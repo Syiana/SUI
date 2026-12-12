@@ -1,6 +1,6 @@
 local _G = _G
 local major = "LibNPCInfo"
-local minor = 3
+local minor = 4
 
 local lib = _G.LibStub:NewLibrary(major, minor)
 if not lib then
@@ -17,9 +17,10 @@ local CreateFrame = CreateFrame
 local GetTime = GetTime
 
 local C_Timer_After = C_Timer.After
-local TooltipDataProcessor_AddTooltipPostCall = TooltipDataProcessor.AddTooltipPostCall
-
-local Enum_TooltipDataType_Unit = Enum.TooltipDataType.Unit
+-- Classic Era and the other classic clients have no tooltip data API: there the tooltip text is read directly
+local TooltipDataProcessor_AddTooltipPostCall = _G.TooltipDataProcessor and _G.TooltipDataProcessor.AddTooltipPostCall
+local Enum_TooltipDataType_Unit = _G.Enum and _G.Enum.TooltipDataType and _G.Enum.TooltipDataType.Unit
+local useTooltipData = TooltipDataProcessor_AddTooltipPostCall and Enum_TooltipDataType_Unit
 
 local SCAN_TIMEOUT = 0.34
 local cache = {}
@@ -60,6 +61,20 @@ local function DataHandler(self, data)
     self.npcID = nil
 end
 
+-- without tooltip data: the first two lines of the unit tooltip are the name and the description
+local function ScanTooltipText(self)
+    if not self.__LIBNPCINFO or not self.npcID or self:NumLines() < 2 then
+        return
+    end
+
+    local name = _G[self:GetName() .. "TextLeft1"]
+    local desc = _G[self:GetName() .. "TextLeft2"]
+    DataHandler(self, {
+        guid = format("Creature-0-0-0-0-%d-0", self.npcID),
+        lines = {{leftText = name and name:GetText()}, {leftText = desc and desc:GetText()}}
+    })
+end
+
 local function FindTimeoutTooltip()
     local now = GetTime()
     for i, tt in ipairs(scanTooltipsPool) do
@@ -81,7 +96,11 @@ local function GetNewTooltip()
     tt:Show()
     tt:SetHyperlink("unit:")
 
-    TooltipDataProcessor_AddTooltipPostCall(Enum_TooltipDataType_Unit, DataHandler)
+    if useTooltipData then
+        TooltipDataProcessor_AddTooltipPostCall(Enum_TooltipDataType_Unit, DataHandler)
+    else
+        tt:SetScript("OnTooltipSetUnit", ScanTooltipText)
+    end
 
     tinsert(scanTooltipsPool, tt)
     return tt
@@ -133,6 +152,9 @@ function lib.GetNPCInfoByID(npcID, callback, failedCallback)
             if tt.npcID == npcID then
                 tt:SetHyperlink(format("unit:Creature-0-0-0-0-%d-0", npcID))
                 tt.lastUpdate = GetTime()
+                if not useTooltipData then
+                    ScanTooltipText(tt)
+                end
             end
         end
     )
@@ -141,6 +163,10 @@ function lib.GetNPCInfoByID(npcID, callback, failedCallback)
     C_Timer_After(
         SCAN_TIMEOUT * 2,
         function()
+            if not useTooltipData then
+                ScanTooltipText(tt)
+            end
+
             if tt.npcID == npcID then
                 scanQueue[npcID] = nil
                 tt.__LIBNPCINFO = nil
