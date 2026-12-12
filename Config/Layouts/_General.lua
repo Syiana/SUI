@@ -7,6 +7,11 @@ function Layout:OnEnable()
     -- Data
     local Themes = SUI:GetModule("Data.Themes")
     local Fonts = SUI:GetModule("Data.Fonts")
+
+    -- Classic Era / TBC: no guild bank (guild repairs) and no Talking Head frame
+    local noGuildBank = SUI.Client.era or SUI.Client.tbc
+    local noTalkingHead = SUI.Client.classic
+
     -- Layout
     Layout.layout = {
         layoutConfig = { padding = { top = 15 } },
@@ -128,7 +133,7 @@ function Layout:OnEnable()
                     options = {
                         { value = 'Default', text = 'Default' },
                         { value = 'Player', text = 'Repair automatically' },
-                        { value = 'Guild', text = 'Repair automatically using guild bank' }
+                        not noGuildBank and { value = 'Guild', text = 'Repair automatically using guild bank' } or nil
                     },
                     initialValue = 1,
                     column = 9,
@@ -190,14 +195,14 @@ function Layout:OnEnable()
                     column = 3,
                     order = 1
                 },
-                talkhead = {
+                talkhead = not noTalkingHead and {
                     key = 'cosmetic.talkhead',
                     type = 'checkbox',
                     label = 'Talking Head',
                     tooltip = 'Show Talking Head frame',
                     column = 3,
                     order = 2
-                },
+                } or nil,
                 errors = {
                     key = 'cosmetic.errors',
                     type = 'checkbox',

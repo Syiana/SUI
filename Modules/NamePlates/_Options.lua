@@ -32,12 +32,17 @@ function Module:OnEnable()
             function events:NAME_PLATE_UNIT_ADDED(plate)
                 local unitId = plate
                 local nameplate = C_NamePlate.GetNamePlateForUnit(unitId)
-                local frame = nameplate.UnitFrame
-                if not nameplate or frame:IsForbidden() then return end
+                local frame = nameplate and nameplate.UnitFrame
+                if not frame or frame:IsForbidden() then return end
+                -- Classic Era's nameplates (like the current Retail ones) have AurasFrame instead of BuffFrame
+                local buffs = frame.BuffFrame or frame.AurasFrame
+                if not buffs then return end
                 --frame.BuffFrame:ClearAllPoints()
-                frame.BuffFrame:SetAlpha(0)
-                frame.BuffFrame:Hide()
-                frame.BuffFrame.UpdateBuffs = function() end
+                buffs:SetAlpha(0)
+                buffs:Hide()
+                if frame.BuffFrame then
+                    frame.BuffFrame.UpdateBuffs = function() end
+                end
             end
 
             for b, u in pairs(events) do

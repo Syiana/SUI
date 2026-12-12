@@ -5,7 +5,9 @@ function Module:OnEnable()
     if (db) then
         local frame = CreateFrame("Frame")
         frame:RegisterEvent("DUEL_REQUESTED")
-        frame:RegisterEvent("PET_BATTLE_PVP_DUEL_REQUESTED")
+        if C_PetBattles then -- Classic Era: no pet battles, the event name is unknown there and RegisterEvent throws
+            frame:RegisterEvent("PET_BATTLE_PVP_DUEL_REQUESTED")
+        end
         frame:SetScript("OnEvent", function(self, event, name)
             if event == "DUEL_REQUESTED" then
                 CancelDuel()

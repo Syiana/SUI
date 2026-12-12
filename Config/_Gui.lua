@@ -399,6 +399,9 @@ function Gui:OnEnable()
 
     local edit = SUIConfig:Button(config, 160, 28, 'Edit Mode')
     SUIConfig:GlueAbove(edit, save, 0, 6, 'LEFT')
+    if SUI.Client.classic and not EditModeManagerFrame then
+        edit:Hide() -- this classic client has no Edit Mode
+    end
     edit:SetScript('OnClick', function()
         fadeConfig(false, false)
         if EditModeManagerFrame then

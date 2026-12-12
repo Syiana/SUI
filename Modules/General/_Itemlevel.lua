@@ -5,6 +5,11 @@ function Module:OnEnable()
     local db = SUI.db.profile.general.display.ilvl
     if (db) then
         local IsCata = select(4, GetBuildInfo()) >= 40000 and select(4, GetBuildInfo()) < 50000;
+        -- Classic Era: no C_TooltipInfo enchant lines, no sockets, no expand button, no inspect item level; its enchants are
+        -- plain green tooltip lines, like Cata's, so it shares the tooltip-scanning path
+        local IsEra = SUI.Client.era;
+        -- every client without C_TooltipInfo.GetInventoryItem (Era, TBC, Wrath, Cata, MoP) scans a tooltip instead
+        local UseScan = IsCata or IsEra or not (C_TooltipInfo and C_TooltipInfo.GetInventoryItem);
 
         local GetDetailedItemLevelInfo = (C_Item and C_Item.GetDetailedItemLevelInfo) and C_Item
             .GetDetailedItemLevelInfo or GetDetailedItemLevelInfo;
@@ -79,7 +84,7 @@ function Module:OnEnable()
 
         local scanningTooltip, enchantReplacementTable;
         local GetItemEnchantAsText, GetSocketTextures, ProcessEnchantText, CanEnchantSlot;
-        if (IsCata) then
+        if (UseScan) then
             buttonLayout[INVSLOT_RANGED] = "center";
             scanningTooltip = CreateFrame("GameTooltip", "BCPScanningTooltip", nil, "GameTooltipTemplate");
             scanningTooltip:SetOwner(UIParent, "ANCHOR_NONE");
@@ -103,6 +108,15 @@ function Module:OnEnable()
                 [" and "] = " ",
             };
 
+            -- Era weapon procs / "Use:" lines are green as well and are not enchants
+            local function IsTriggerLine(text)
+                for _, trigger in ipairs({ ITEM_SPELL_TRIGGER_ONUSE, ITEM_SPELL_TRIGGER_ONEQUIP, ITEM_SPELL_TRIGGER_ONPROC }) do
+                    if (trigger and string.find(text, trigger, 1, true)) then
+                        return true;
+                    end
+                end
+            end
+
             function GetItemEnchantAsText(unit, slot)
                 scanningTooltip:ClearLines();
                 scanningTooltip:SetInventoryItem(unit, slot);
@@ -114,7 +128,8 @@ function Module:OnEnable()
                         if (text) then
                             local r, g, b, a = fontString:GetTextColor();
                             if (r == 0 and g == 1 and b == 0 and a == 1) then
-                                if (not string.find(text, "Reforged") and not string.find(text, "Equip: ") and not string.find(text, "%(%d+ min%)")) then
+                                if (not string.find(text, "Reforged") and not string.find(text, "Equip: ") and not string.find(text, "%(%d+ min%)")
+                                        and not (IsEra and IsTriggerLine(text))) then
                                     local startsWithPlus = string.find(text, "^%+");
                                     local containsMastery = string.find(text, "Mastery");
                                     local isActuallyMastery = string.find(text, "Mastery Rating");
@@ -134,10 +149,11 @@ function Module:OnEnable()
             end
 
             function GetSocketTextures(unit, slot)
+                local textures = {};
+                if (IsEra) then return textures; end -- no sockets on Classic Era
+
                 scanningTooltip:ClearLines();
                 scanningTooltip:SetInventoryItem(unit, slot);
-
-                local textures = {};
 
                 for i = 1, 10 do
                     local texture = _G["BCPScanningTooltipTexture" .. i];
@@ -162,18 +178,38 @@ function Module:OnEnable()
                 [INVSLOT_OFFHAND] = true,
             };
 
+            -- Classic Era: the slots a player can put a regular enchant on (no head/shoulder/leg enchants without faction rep)
+            local eraSlotsThatHaveEnchants = {
+                [INVSLOT_BACK] = true,
+                [INVSLOT_CHEST] = true,
+                [INVSLOT_WRIST] = true,
+                [INVSLOT_HAND] = true,
+                [INVSLOT_FEET] = true,
+                [INVSLOT_MAINHAND] = true,
+            };
+
             function CanEnchantSlot(unit, slot)
                 local class = select(2, UnitClass(unit));
                 if (class == "HUNTER" and slot == INVSLOT_RANGED) then
                     return true;
                 end
 
-                return slotsThatHaveEnchants[slot];
+                if (IsEra and slot == INVSLOT_OFFHAND) then
+                    local offHandItemLink = GetInventoryItemLink(unit, slot);
+                    if (offHandItemLink) then
+                        return select(4, GetItemInfoInstant(offHandItemLink)) ~= "INVTYPE_HOLDABLE";
+                    end
+                    return false;
+                end
+
+                return (IsEra and eraSlotsThatHaveEnchants or slotsThatHaveEnchants)[slot];
             end
 
-            CharacterFrame:HookScript("OnShow", function()
-                CharacterFrameExpandButton:Click();
-            end);
+            if (IsCata) then
+                CharacterFrame:HookScript("OnShow", function()
+                    CharacterFrameExpandButton:Click();
+                end);
+            end
         else
             enchantReplacementTable =
             {
@@ -436,7 +472,7 @@ function Module:OnEnable()
             additionalFrame.ilvlDisplay:SetPoint("BOTTOM", button, "TOP", 0, 7);
 
             local buttonId = button:GetID();
-            if (IsCata) then
+            if (UseScan) then
                 if (buttonId == INVSLOT_MAINHAND) then
                     additionalFrame.enchantDisplay:SetPoint("BOTTOMRIGHT", button, "BOTTOMLEFT", -5, 0);
 
@@ -537,7 +573,7 @@ function Module:OnEnable()
             if (not additionalFrame.prevItemLink or itemLink ~= additionalFrame.prevItemLink or not additionalFrame.gemsReady) then
                 local itemiLvlText = "";
                 if (itemLink) then
-                    local ilvl = GetDetailedItemLevelInfo(itemLink);
+                    local ilvl = GetDetailedItemLevelInfo(itemLink) or ""; -- nil while the item is not cached (inspect)
                     local quality = GetInventoryItemQuality(unit, slot);
                     if (quality) then
                         local hex = select(4, GetItemQualityColor(quality));
@@ -761,13 +797,16 @@ function Module:OnEnable()
                     updateButton(button, InspectFrame.unit);
                 end);
 
-                hooksecurefunc("InspectPaperDollFrame_SetLevel", function()
-                    if (not InspectFrame.unit) then return; end
-                    CreateInspectIlvlDisplay();
-                    if (not IsCata) then
-                        UpdateInspectIlvlDisplay(InspectFrame.unit);
-                    end
-                end);
+                -- Classic Era has no C_PaperDollInfo.GetInspectItemLevel, so there is no inspect item level to show
+                if (IsCata or (C_PaperDollInfo and C_PaperDollInfo.GetInspectItemLevel)) then
+                    hooksecurefunc("InspectPaperDollFrame_SetLevel", function()
+                        if (not InspectFrame.unit) then return; end
+                        CreateInspectIlvlDisplay();
+                        if (not IsCata) then
+                            UpdateInspectIlvlDisplay(InspectFrame.unit);
+                        end
+                    end);
+                end
             end
         end
 
@@ -863,8 +902,10 @@ function Module:OnEnable()
 
         -- There is no escaping the cache!!!
         function addon:PLAYER_ENTERING_WORLD(isInitialLogin, isReloadingUi)
-            for _, gemID in ipairs(gemsWeCareAbout) do
-                C_Item.RequestLoadItemDataByID(gemID);
+            if (not IsEra and C_Item and C_Item.RequestLoadItemDataByID) then
+                for _, gemID in ipairs(gemsWeCareAbout) do
+                    C_Item.RequestLoadItemDataByID(gemID);
+                end
             end
 
             -- the static list above only covers one expansion, so ask for whatever
@@ -874,23 +915,28 @@ function Module:OnEnable()
             end
         end
 
-        CharacterFrame:HookScript("OnUpdate", function()
-            local _, equippedItemLevel = GetAverageItemLevel()
-            local itemLevelText
-            if equippedItemLevel == math.floor(equippedItemLevel) then
-                itemLevelText = string.format("%d", equippedItemLevel)
-            else
-                itemLevelText = string.format("%.2f", equippedItemLevel)
-            end
-            CharacterStatsPane.ItemLevelFrame.Value:SetText(itemLevelText)
-        end)
+        -- the stats pane with its item level line is Retail's; Classic Era's character frame has none
+        if (CharacterStatsPane) then
+            CharacterFrame:HookScript("OnUpdate", function()
+                local _, equippedItemLevel = GetAverageItemLevel()
+                local itemLevelText
+                if equippedItemLevel == math.floor(equippedItemLevel) then
+                    itemLevelText = string.format("%d", equippedItemLevel)
+                else
+                    itemLevelText = string.format("%.2f", equippedItemLevel)
+                end
+                CharacterStatsPane.ItemLevelFrame.Value:SetText(itemLevelText)
+            end)
+        end
 
         local eventListener = CreateFrame("frame");
         eventListener:SetScript("OnEvent", function(self, event, ...)
             addon[event](addon, ...);
         end);
         eventListener:RegisterEvent("ADDON_LOADED");
-        eventListener:RegisterEvent("SOCKET_INFO_UPDATE");
+        if (not IsEra) then
+            eventListener:RegisterEvent("SOCKET_INFO_UPDATE");
+        end
         eventListener:RegisterEvent("UNIT_INVENTORY_CHANGED");
         eventListener:RegisterEvent("GET_ITEM_INFO_RECEIVED");
         eventListener:RegisterEvent("PLAYER_ENTERING_WORLD");

@@ -5,7 +5,9 @@ function Module:OnEnable()
     local db = SUI.db.profile.general.automation.stackbuy
     if (db) then
         local NEW_ITEM_VENDOR_STACK_BUY = ITEM_VENDOR_STACK_BUY
-        ITEM_VENDOR_STACK_BUY = "|cffa9ff00" .. NEW_ITEM_VENDOR_STACK_BUY .. "|r"
+        if NEW_ITEM_VENDOR_STACK_BUY then -- Classic Era: global string may be missing
+            ITEM_VENDOR_STACK_BUY = "|cffa9ff00" .. NEW_ITEM_VENDOR_STACK_BUY .. "|r"
+        end
         local origMerchantItemButton_OnModifiedClick = _G.MerchantItemButton_OnModifiedClick
         local function MerchantItemButton_OnModifiedClickHook(self, ...)
             origMerchantItemButton_OnModifiedClick(self, ...)

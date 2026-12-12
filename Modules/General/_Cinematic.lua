@@ -14,7 +14,8 @@ function Module:OnEnable()
         end)
         local PlayMovie_hook = MovieFrame_PlayMovie
         MovieFrame_PlayMovie = function(...)
-            if IsControlKeyDown() then
+            -- GameMovieFinished is not defined in Classic Era's (nor current Retail's) Blizzard UI: then let the movie play
+            if IsControlKeyDown() or not GameMovieFinished then
                 PlayMovie_hook(...)
             else
                 GameMovieFinished()

@@ -19,6 +19,10 @@ function Module:OnEnable()
 
     local personalBarCfg = {}
     local function isPersonalBarCustom()
+        -- Classic Era / classic clients: no personal resource display (PersonalResourceDisplayFrame, ClassNameplate*BarFrame)
+        if SUI.Client.classic then
+            return false
+        end
         local cfg = unitframes.personalbar or {}
         return (cfg.style or "Custom") == "Custom"
     end
@@ -478,8 +482,9 @@ function Module:OnEnable()
     getRoles:RegisterEvent("GROUP_ROSTER_UPDATE")
     getRoles:RegisterEvent("PLAYER_ROLES_ASSIGNED")
     getRoles:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
-    getRoles:RegisterEvent("PET_DISMISS_START")
-    getRoles:RegisterEvent("PET_DISMISS_START")
+    if not SUI.Client.classic then -- not used by any Blizzard classic UI code, so not known to exist there
+        getRoles:RegisterEvent("PET_DISMISS_START")
+    end
 
     getRoles:HookScript("OnEvent", function()
         playerRole = UnitGroupRolesAssigned("player")
@@ -825,7 +830,7 @@ function Module:OnEnable()
         hooksecurefunc("UnitFramePersonalResourceBarMixin_UpdatePowerBarTextureAndColor", requestPersonalResourceUpdate)
     end
 
-    if type(UnitFrameManaBar_UpdateType) == "function" then
+    if type(UnitFrameManaBar_UpdateType) == "function" and not SUI.Client.classic then
         hooksecurefunc("UnitFrameManaBar_UpdateType", requestPersonalResourceUpdate)
     end
 
@@ -833,7 +838,7 @@ function Module:OnEnable()
         PersonalResourceDisplayFrame:HookScript("OnShow", requestPersonalResourceUpdate)
     end
 
-    if C_NamePlate and C_NamePlate.SetNamePlateSelfSize then
+    if C_NamePlate and C_NamePlate.SetNamePlateSelfSize and not SUI.Client.classic then
         local widthEnforcer = CreateFrame("Frame")
         widthEnforcer:RegisterEvent("PLAYER_LOGIN")
         widthEnforcer:RegisterEvent("PLAYER_ENTERING_WORLD")
@@ -872,7 +877,10 @@ function Module:OnEnable()
 
         -- Set Nameplate Castbars
         hooksecurefunc(CastingBarMixin, "OnUpdate", nameplateCastbar)
-        hooksecurefunc("DefaultCompactNamePlateFrameAnchorInternal", nameplateCastbarIcon)
+        -- not defined by Classic Era's nameplates (nor by the current Retail ones): hooking it would throw
+        if type(DefaultCompactNamePlateFrameAnchorInternal) == "function" then
+            hooksecurefunc("DefaultCompactNamePlateFrameAnchorInternal", nameplateCastbarIcon)
+        end
 
         -- Set Nameplate Health Percentage
         if db.healthtext then

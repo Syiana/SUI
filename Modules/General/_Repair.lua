@@ -10,7 +10,8 @@ function Module:OnEnable()
                 local cost = GetRepairAllCost()
                 if cost > 0 then
                     local money = GetMoney()
-                    if IsInGuild() and db == 'Guild' then
+                    -- Classic Era: no guild bank, so no guild repairs
+                    if IsInGuild() and db == 'Guild' and GetGuildBankWithdrawMoney and CanGuildBankRepair then
                         local guildMoney = GetGuildBankWithdrawMoney()
                         if guildMoney > GetGuildBankMoney() then
                             guildMoney = GetGuildBankMoney()
