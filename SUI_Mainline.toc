@@ -1,4 +1,4 @@
-## Interface: 120100
+## Interface: 120100, 120105, 120107, 16001
 ## Author: Syiana
 ## Version: 2.0.0
 ## Title: |cffea00ffSyiana|r|cff00a2ffUI|r
@@ -19,6 +19,9 @@ Core\Load.xml
 
 ## Media (LibSharedMedia registrations)
 Media\Load.xml
+
+## Data (option lists and shared constants; reads LibSharedMedia at load, so after Media)
+Data\Load.xml
 
 ## Modules (each registers its own defaults and options)
 Modules\Load.xml

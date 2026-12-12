@@ -7,50 +7,50 @@
 ]]
 
 local LSM = LibStub("LibSharedMedia-3.0")
-local path = SUI.mediaPath
+local path = "Interface\\Addons\\SUI\\Media\\"
 
 SUI.Media = {
-    blank = "Interface\ChatFrame\ChatFrameBackground",
-    logo = path .. "Textures\Config\Logo",
-    icon = path .. "Icons\SUI",
-    gloss = path .. "Textures\Core\gloss",
-    glossBorder = path .. "Textures\Core\gloss_border",
-    glossBorderWhite = path .. "Textures\Core\gloss_border_w",
-    glossGrey = path .. "Textures\Core\gloss_grey",
-    outerShadow = path .. "Textures\Core\outer_shadow",
-    flash = path .. "Textures\Core\flash",
-    hover = path .. "Textures\Core\hover",
-    pushed = path .. "Textures\Core\pushed",
-    checked = path .. "Textures\Core\checked",
-    buttonBackground = path .. "Textures\Core\button_background",
-    buttonBackgroundFlat = path .. "Textures\Core\button_background_flat",
-    normal = path .. "Textures\Core\Normal",
-    normalN = path .. "Textures\Core\Normal_N",
-    textureShadow = path .. "Textures\Nameplates\textureShadow",
-    focusTexture = path .. "Textures\Nameplates\focusTexture",
-    tooltipBorder = path .. "Textures\Tooltip\UI-Tooltip-Border",
-    tooltipBar = path .. "Textures\Tooltip\UI-TargetingFrame-BarFill_test",
-    whisper = path .. "Sounds\whisper.ogg",
-    classPortraits = path .. "Textures\ClassPortraits\\",
-    unitframes = path .. "Textures\UnitFrames\\",
-    raidframes = path .. "Textures\RaidFrames\\",
-    chat = path .. "Textures\Chat\\",
+    blank = "Interface\\ChatFrame\\ChatFrameBackground",
+    logo = path .. "Textures\\Config\\Logo",
+    icon = path .. "Icons\\SUI",
+    gloss = path .. "Textures\\Core\\gloss",
+    glossBorder = path .. "Textures\\Core\\gloss_border",
+    glossBorderWhite = path .. "Textures\\Core\\gloss_border_w",
+    glossGrey = path .. "Textures\\Core\\gloss_grey",
+    outerShadow = path .. "Textures\\Core\\outer_shadow",
+    flash = path .. "Textures\\Core\\flash",
+    hover = path .. "Textures\\Core\\hover",
+    pushed = path .. "Textures\\Core\\pushed",
+    checked = path .. "Textures\\Core\\checked",
+    buttonBackground = path .. "Textures\\Core\\button_background",
+    buttonBackgroundFlat = path .. "Textures\\Core\\button_background_flat",
+    normal = path .. "Textures\\Core\\Normal",
+    normalN = path .. "Textures\\Core\\Normal_N",
+    textureShadow = path .. "Textures\\Nameplates\\textureShadow",
+    focusTexture = path .. "Textures\\Nameplates\\focusTexture",
+    tooltipBorder = path .. "Textures\\Tooltip\\UI-Tooltip-Border",
+    tooltipBar = path .. "Textures\\Tooltip\\UI-TargetingFrame-BarFill_test",
+    whisper = path .. "Sounds\\whisper.ogg",
+    classPortraits = path .. "Textures\\ClassPortraits\\",
+    unitframes = path .. "Textures\\UnitFrames\\",
+    raidframes = path .. "Textures\\RaidFrames\\",
+    chat = path .. "Textures\\Chat\\",
 }
 
 -- Fonts
 local western = bit.bor(LSM.LOCALE_BIT_western, LSM.LOCALE_BIT_ruRU)
-LSM:Register("font", "SUI Prototype", path .. "Fonts\Prototype.ttf", western)
-LSM:Register("font", "Arial Bold", path .. "Fonts\Arial_Bold.ttf", western)
-LSM:Register("font", "Doris P Bold", path .. "Fonts\DorisPBold.TTF", western)
-LSM:Register("font", "Exo 2 Bold", path .. "Fonts\Exo2Bold.ttf", western)
-LSM:Register("font", "Expressway", path .. "Fonts\Expressway.ttf", western)
-LSM:Register("font", "Gotham Narrow Black", path .. "Fonts\GothamNarrow-Black.ttf", western)
-LSM:Register("font", "Inter Bold", path .. "Fonts\InterBold.ttf", western)
-LSM:Register("font", "MagistralTT Bold", path .. "Fonts\MagistralTTBold.ttf", western)
-LSM:Register("font", "Myriad Web Bold", path .. "Fonts\MyriadWebBold.ttf", western)
+LSM:Register("font", "SUI Prototype", path .. "Fonts\\Prototype.ttf", western)
+LSM:Register("font", "Arial Bold", path .. "Fonts\\Arial_Bold.ttf", western)
+LSM:Register("font", "Doris P Bold", path .. "Fonts\\DorisPBold.TTF", western)
+LSM:Register("font", "Exo 2 Bold", path .. "Fonts\\Exo2Bold.ttf", western)
+LSM:Register("font", "Expressway", path .. "Fonts\\Expressway.ttf", western)
+LSM:Register("font", "Gotham Narrow Black", path .. "Fonts\\GothamNarrow-Black.ttf", western)
+LSM:Register("font", "Inter Bold", path .. "Fonts\\InterBold.ttf", western)
+LSM:Register("font", "MagistralTT Bold", path .. "Fonts\\MagistralTTBold.ttf", western)
+LSM:Register("font", "Myriad Web Bold", path .. "Fonts\\MyriadWebBold.ttf", western)
 
 -- Statusbar textures
-local status = path .. "Textures\Status\\"
+local status = path .. "Textures\\Status\\"
 LSM:Register("statusbar", "SUI Flat", status .. "Flat.blp")
 LSM:Register("statusbar", "SUI Smooth", status .. "Smooth.blp")
 LSM:Register("statusbar", "SUI Smooth v2", status .. "Smoothv2.tga")
@@ -73,7 +73,7 @@ LSM:Register("statusbar", "Striped", status .. "Striped.tga")
 LSM:Register("statusbar", "Swag", status .. "Swag.blp")
 
 -- Sounds
-LSM:Register("sound", "SUI Whisper", path .. "Sounds\whisper.ogg")
+LSM:Register("sound", "SUI Whisper", path .. "Sounds\\whisper.ogg")
 
 --- Builds an option list ({ value = name, text = name }) for a LSM media type.
 function SUI:GetMediaList(mediaType, includeDefault)
