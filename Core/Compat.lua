@@ -16,6 +16,7 @@
 
 local ALL = true
 local RETAIL_FAMILY = { retail = true, forever = true }
+local CLASSIC_FAMILY = { era = true, tbc = true, wrath = true, cata = true, mists = true }
 
 SUI.ModuleClients = {
     -- skins of Blizzard's retail frames (PlayerSpellsFrame, PVEFrame, ...)
@@ -23,8 +24,25 @@ SUI.ModuleClients = {
     -- ...except the ones for third-party addons, which exist on every client
     ["Skins.DetailsSUI"] = ALL,
     ["Skins.Bartender"] = ALL,
+    -- ...and the dark skin for the classic counterparts of the most visible frames
+    ["Skins.Legacy"] = CLASSIC_FAMILY,
     -- QuickJoinToastButton only exists on the modern UI
     ["Chat.Quickjoin"] = RETAIL_FAMILY,
+    -- arena/retail-only features: no arenas on the classic clients, and no LossOfControlFrame (Blizzard_FrameXML_Vanilla.toc)
+    ["Misc.Dampening"] = RETAIL_FAMILY,
+    ["Misc.Surrender"] = RETAIL_FAMILY,
+    ["Misc.Losecontrol"] = RETAIL_FAMILY,
+    -- the unit frame modules work on retail's frame structure (PlayerFrameContent, TargetFrameContent, aura containers, ...);
+    -- the classic clients have the classic-style frames, which UnitFrames.Legacy styles instead
+    ["UnitFrames.Player"] = RETAIL_FAMILY,
+    ["UnitFrames.Target"] = RETAIL_FAMILY,
+    ["UnitFrames.Boss"] = RETAIL_FAMILY,
+    ["UnitFrames.Colors"] = RETAIL_FAMILY,
+    ["UnitFrames.Core"] = RETAIL_FAMILY,
+    ["UnitFrames.Hide"] = RETAIL_FAMILY,
+    ["UnitFrames.Text"] = RETAIL_FAMILY,
+    ["UnitFrames.Classic"] = RETAIL_FAMILY,
+    ["UnitFrames.Legacy"] = CLASSIC_FAMILY,
 }
 
 local PREFIX = "|cffea00ffS|r|cff00a2ffUI|r:"

@@ -14,6 +14,7 @@ function Layout:OnEnable()
     local CombatModule = SUI:GetModule("UnitFrames.Combat", true)
     local TextModule = SUI:GetModule("UnitFrames.Text", true)
     local ColorModule = SUI:GetModule("UnitFrames.Colors", true)
+    local LegacyModule = SUI:GetModule("UnitFrames.Legacy", true)
     local RaidFramesModule = SUI:GetModule("RaidFrames.Core", true)
 
     local function refreshTargetAuras()
@@ -38,6 +39,9 @@ function Layout:OnEnable()
         if CoreModule and CoreModule.RefreshTextures then
             CoreModule:RefreshTextures()
         end
+        if LegacyModule and LegacyModule.RefreshTextures then
+            LegacyModule:RefreshTextures()
+        end
     end
 
     local function refreshPlayerVisibility()
@@ -49,6 +53,9 @@ function Layout:OnEnable()
     local function refreshPvPBadge()
         if HideModule and HideModule.RefreshVisibility then
             HideModule:RefreshVisibility()
+        end
+        if LegacyModule and LegacyModule.RefreshVisibility then
+            LegacyModule:RefreshVisibility()
         end
     end
 
@@ -62,11 +69,17 @@ function Layout:OnEnable()
         if TextModule and TextModule.RefreshVisibility then
             TextModule:RefreshVisibility()
         end
+        if LegacyModule and LegacyModule.RefreshVisibility then
+            LegacyModule:RefreshVisibility()
+        end
     end
 
     local function refreshUnitframeColors()
         if ColorModule and ColorModule.RefreshColors then
             ColorModule:RefreshColors()
+        end
+        if LegacyModule and LegacyModule.RefreshColors then
+            LegacyModule:RefreshColors()
         end
     end
 
@@ -431,4 +444,29 @@ function Layout:OnEnable()
             },
         },
     }
+
+    -- Classic clients have no retail frame styles, class bar, corner icon, totem icons, personal bar or target aura layout
+    if SUI.Client.classic then
+        local hiddenControls = { 'style', 'totemicons', 'classbar', 'cornericon' }
+        local hiddenSections = { ['Personal Bar'] = true, ['Target Auras'] = true }
+        local rows, hidden = {}, false
+
+        for _, row in ipairs(Layout.layout.rows) do
+            if row.header then
+                hidden = hiddenSections[row.header.label] or false
+            end
+
+            if not hidden then
+                for _, key in ipairs(hiddenControls) do
+                    row[key] = nil
+                end
+
+                if next(row) then
+                    rows[#rows + 1] = row
+                end
+            end
+        end
+
+        Layout.layout.rows = rows
+    end
 end
