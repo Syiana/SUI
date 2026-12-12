@@ -116,11 +116,11 @@ local function guard(module, name)
     end
 end
 
+-- only a problem is worth a chat line: modules that are not available on this client are by design (see /suicompat)
 local function printSummary()
-    local skipped, failed = #state.skipped, #state.failed
-    if skipped + failed > 0 then
-        print(PREFIX, ("%s: %d module(s) not available, %d switched off after errors. /suicompat shows details."):format(
-            SUI.Client.name, skipped, failed))
+    local failed = #state.failed
+    if failed > 0 then
+        print(PREFIX, ("%s: %d module(s) switched off after errors. /suicompat shows details."):format(SUI.Client.name, failed))
     end
 end
 

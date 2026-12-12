@@ -47,7 +47,7 @@ Retail and Forever run every module. All other clients run in a guarded mode:
 - Modules written for Blizzard's retail frames are not available: the retail `Skins.*` (except the Details and Bartender
   skins), the retail `UnitFrames.*` modules, `Chat.Quickjoin` and the arena modules.
 - Any module that errors while enabling is switched off. The error is stored in
-  `SUIDB.global.compat.failures[client][module]` so it can be reported.
+  `SUIDB.global.compat.failures[client][module]` so it can be reported, and SUI prints one chat line only when a module had to be switched off.
 - The classic clients use classic-style unit frames, so `UnitFrames.Legacy` applies the same options (bar texture, class
   colour, PvP badge, hit indicator, dark frame art) to them. `Skins.Legacy` darkens the tooltip border, the action bar art
   with its end caps, the bag buttons and the minimap ring.
