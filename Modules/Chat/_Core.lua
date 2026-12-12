@@ -62,20 +62,20 @@ function Module:OnEnable()
 			end
 
 			-- Removes Default ChatFrame Tabs texture
-			_G[format("ChatFrame%sTab", id)].Left:SetTexture(nil)
-			_G[format("ChatFrame%sTab", id)].Middle:SetTexture(nil)
-			_G[format("ChatFrame%sTab", id)].Right:SetTexture(nil)
+			-- Classic Era names the tab art parts differently (ChatTabArtTemplate in Classic/FloatingChatFrame.xml)
+			local tab = _G[format("ChatFrame%sTab", id)]
+			local tabParts = {
+				{ "Left", "leftTexture" }, { "Middle", "middleTexture" }, { "Right", "rightTexture" },
+				{ "ActiveLeft", "leftSelectedTexture" }, { "ActiveMiddle", "middleSelectedTexture" }, { "ActiveRight", "rightSelectedTexture" },
+				{ "HighlightLeft", "leftHighlightTexture" }, { "HighlightMiddle", "middleHighlightTexture" }, { "HighlightRight", "rightHighlightTexture" }
+			}
+			for _, keys in ipairs(tabParts) do
+				(tab[keys[1]] or tab[keys[2]]):SetTexture(nil)
+			end
 
-			_G[format("ChatFrame%sTab", id)].ActiveLeft:SetTexture(nil)
-			_G[format("ChatFrame%sTab", id)].ActiveMiddle:SetTexture(nil)
-			_G[format("ChatFrame%sTab", id)].ActiveRight:SetTexture(nil)
-
-			_G[format("ChatFrame%sTab", id)].HighlightLeft:SetTexture(nil)
-			_G[format("ChatFrame%sTab", id)].HighlightMiddle:SetTexture(nil)
-			_G[format("ChatFrame%sTab", id)].HighlightRight:SetTexture(nil)
-
-			-- Hiding off the new chat tab selected feature
-			_G[format("ChatFrame%sButtonFrameMinimizeButton", id)]:Hide()
+			-- Hiding off the new chat tab selected feature (Classic Era: the minimize button belongs to the chat frame)
+			local minimizeButton = _G[format("ChatFrame%sButtonFrameMinimizeButton", id)] or frame.minimizeButton
+			minimizeButton:Hide()
 			_G[format("ChatFrame%sButtonFrame", id)]:Hide()
 
 			-- Hides off the retarded new circle around the editbox
@@ -85,24 +85,26 @@ function Module:OnEnable()
 
 			_G[format("ChatFrame%sTabGlow", id)]:Hide()
 
-			-- Hide scroll bar
-			_G[format("ChatFrame%s", id)].ScrollBar.Back:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Forward:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.Begin:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.Middle:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.End:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb.Begin:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb.Middle:Hide()
-			_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb.End:Hide()
+			-- Hide scroll bar (Classic Era: the chat frame has no ScrollBar, Classic/FloatingChatFrame.xml)
+			if not SUI.Client.classic then
+				_G[format("ChatFrame%s", id)].ScrollBar.Back:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Forward:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.Begin:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.Middle:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.End:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb.Begin:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb.Middle:Hide()
+				_G[format("ChatFrame%s", id)].ScrollBar.Track.Thumb.End:Hide()
 
-			-- Hide off editbox artwork
-			local a, b, c = select(6, _G[chat .. "EditBox"]:GetRegions())
-			a:Hide()
-			b:Hide()
-			c:Hide()
+				-- Hide off editbox artwork (Classic Era: only Left/Mid/Right exist, hidden above)
+				local a, b, c = select(6, _G[chat .. "EditBox"]:GetRegions())
+				a:Hide()
+				b:Hide()
+				c:Hide()
+			end
 
 			-- Hide bubble tex/glow
 			if _G[chat .. "Tab"].conversationIcon then _G[chat .. "Tab"].conversationIcon:Hide() end

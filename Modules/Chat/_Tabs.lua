@@ -41,9 +41,26 @@ end
 local handledTabs = {}
 local TAB_TEXTURES = {"Left", "Middle", "Right"}
 
+-- Classic Era names the tab art parts differently (ChatTabArtTemplate in Classic/FloatingChatFrame.xml)
+local ERA_TAB_PARTS = {
+    Left = "leftTexture",
+    Middle = "middleTexture",
+    Right = "rightTexture",
+    ActiveLeft = "leftSelectedTexture",
+    ActiveMiddle = "middleSelectedTexture",
+    ActiveRight = "rightSelectedTexture",
+    HighlightLeft = "leftHighlightTexture",
+    HighlightMiddle = "middleHighlightTexture",
+    HighlightRight = "rightHighlightTexture"
+}
+
+local function tabPart(frame, key)
+    return frame[key] or frame[ERA_TAB_PARTS[key]]
+end
+
 local function clearTabTextures(frame, textureList)
     for _, texture in next, textureList do
-        frame[texture]:SetTexture(0)
+        tabPart(frame, texture):SetTexture(0)
     end
 end
 
@@ -113,8 +130,8 @@ function Style:HandleChatTab(frame)
     frame:SetHeight(20)
     applyGlowAnchor(frame.glow, -8)
 
-    Style:ApplyBorderAccent(frame.ActiveLeft, frame.ActiveMiddle, frame.ActiveRight, frame)
-    Style:ApplyBorderAccent(frame.HighlightLeft, frame.HighlightMiddle, frame.HighlightRight, frame)
+    Style:ApplyBorderAccent(tabPart(frame, "ActiveLeft"), tabPart(frame, "ActiveMiddle"), tabPart(frame, "ActiveRight"), frame)
+    Style:ApplyBorderAccent(tabPart(frame, "HighlightLeft"), tabPart(frame, "HighlightMiddle"), tabPart(frame, "HighlightRight"), frame)
 
     if frame.conversationIcon then
         frame.conversationIcon:SetPoint("RIGHT", frame.Text, "LEFT", 0, 0)
@@ -148,7 +165,7 @@ function Style:HandleMinimizedTab(frame)
     frame:SetHeight(20)
     applyGlowAnchor(frame.glow, -24)
 
-    Style:ApplyBorderAccent(frame.HighlightLeft, frame.HighlightMiddle, frame.HighlightRight, frame)
+    Style:ApplyBorderAccent(tabPart(frame, "HighlightLeft"), tabPart(frame, "HighlightMiddle"), tabPart(frame, "HighlightRight"), frame)
 
     if not frame.selectedColorTable then
         frame.Text:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b)

@@ -32,7 +32,11 @@ function Style:HandleEditBox(frame)
     end
 
     for _, texture in next, EDIT_BOX_TEXTURES do
-        _G[frame:GetName() .. texture]:SetTexture(0)
+        local region = _G[frame:GetName() .. texture]
+        -- Classic Era has no Focus* textures (commented out in Classic/ChatFrameEditBox.xml)
+        if region then
+            region:SetTexture(0)
+        end
     end
 
     positionEditBox(frame, Style.db.edit.position, Style.db.edit.offset)

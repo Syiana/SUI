@@ -350,4 +350,15 @@ function Layout:OnEnable()
             }
         },
     }
+
+    -- Classic Era has no QuickJoinToastButton, so "Friendlist Icon Mouseover" cannot work: drop it and close the gap
+    if SUI.Client.classic then
+        for _, row in ipairs(Layout.layout.rows) do
+            if row.quickjoin then
+                row.quickjoin = nil
+                row.link.order = 1
+                row.copy.order = 2
+            end
+        end
+    end
 end

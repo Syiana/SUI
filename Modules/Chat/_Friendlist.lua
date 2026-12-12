@@ -56,9 +56,10 @@ function Friendlist:OnEnable()
 
                 Color.From = ColorToHex
 
-                Color.Gray = Color.From(_G.FRIENDS_GRAY_COLOR) ---@diagnostic disable-line: undefined-field
-                Color.BNet = Color.From(_G.FRIENDS_BNET_NAME_COLOR) ---@diagnostic disable-line: undefined-field
-                Color.WoW = Color.From(_G.FRIENDS_WOW_NAME_COLOR) ---@diagnostic disable-line: undefined-field
+                -- Classic Era does not define these in the UI source SUI was checked against; use Blizzard's values
+                Color.Gray = Color.From(_G.FRIENDS_GRAY_COLOR or { r = 0.486, g = 0.518, b = 0.541 }) ---@diagnostic disable-line: undefined-field
+                Color.BNet = Color.From(_G.FRIENDS_BNET_NAME_COLOR or { r = 0.510, g = 0.773, b = 1.0 }) ---@diagnostic disable-line: undefined-field
+                Color.WoW = Color.From(_G.FRIENDS_WOW_NAME_COLOR or { r = 0.996, g = 0.882, b = 0.361 }) ---@diagnostic disable-line: undefined-field
 
                 ---@param query any
                 ---@return string?
@@ -534,10 +535,15 @@ function Friendlist:OnEnable()
                 end
                 -- button.gameIcon:SetTexture("Interface\\Buttons\\ui-paidcharactercustomization-button")
                 -- button.gameIcon:SetTexCoord(8/128, 55/128, 72/128, 119/128)
-                MAX_PLAYER_LEVEL_TABLE = {};
-                MAX_PLAYER_LEVEL_TABLE[8] = 60
-                MAX_PLAYER_LEVEL_TABLE[9] = 70
-                maxLevel = MAX_PLAYER_LEVEL_TABLE[GetAccountExpansionLevel()]
+                if SUI.Client.classic then
+                    -- Classic: do not replace Blizzard's MAX_PLAYER_LEVEL_TABLE, the client already knows its level cap
+                    maxLevel = MAX_PLAYER_LEVEL
+                else
+                    MAX_PLAYER_LEVEL_TABLE = {};
+                    MAX_PLAYER_LEVEL_TABLE[8] = 60
+                    MAX_PLAYER_LEVEL_TABLE[9] = 70
+                    maxLevel = MAX_PLAYER_LEVEL_TABLE[GetAccountExpansionLevel()]
+                end
 
                 isSettingText = true
                 if (tonumber(Parse.Format(friendWrapper, Config.level)) == maxLevel) then

@@ -37,7 +37,8 @@ local function getFrameParts(frame)
         return
     end
 
-    return _G[name .. "Tab"], _G[name .. "EditBox"], _G[name .. "ButtonFrameMinimizeButton"]
+    -- Classic Era: the minimize button is a child of the chat frame, not of its button frame (Classic/FloatingChatFrame.xml)
+    return _G[name .. "Tab"], _G[name .. "EditBox"], _G[name .. "ButtonFrameMinimizeButton"] or frame.minimizeButton
 end
 
 local function eachKnownFrame(handler)
@@ -394,11 +395,21 @@ function enableStaticFrames()
         end
 
         if index == 1 then
-            Style:HandleQuickJoinToastButton(QuickJoinToastButton)
+            if SUIAddon.Client.classic then
+                -- Classic Era has no QuickJoinToastButton; the friends button takes its place
+                Style:HandleFriendsMicroButton(FriendsMicroButton)
+            else
+                Style:HandleQuickJoinToastButton(QuickJoinToastButton)
+            end
             Style:HandleChannelButton(ChatFrameChannelButton)
             Style:HandleMenuButton(ChatFrameMenuButton)
             Style:HandleTTSButton(TextToSpeechButton)
         end
+    end
+
+    -- Classic Era: the button frame is a layout frame, let it place the restyled buttons
+    if SUIAddon.Client.classic and ChatFrame1.buttonFrame.MarkDirty then
+        ChatFrame1.buttonFrame:MarkDirty()
     end
 end
 

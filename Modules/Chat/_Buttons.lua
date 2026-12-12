@@ -169,11 +169,39 @@ function Style:HandleQuickJoinToastButton(frame)
     ChatAlertFrame:SetPoint("BOTTOMLEFT", ChatFrame1.buttonFrame, "TOPRIGHT", -18, 56)
 end
 
+-- Classic Era: FriendsMicroButton (Classic/FloatingChatFrame.xml) is the friends button of the chat button frame.
+-- That frame is a VerticalLayoutFrame which positions its buttons, so they are only restyled here.
+function Style:HandleFriendsMicroButton(frame)
+    handleButton(frame, 0.5, 0.75, 0.5, 1)
+    frame:SetSize(20, 30)
+
+    local normalTexture = frame:GetNormalTexture()
+    normalTexture:ClearAllPoints()
+    normalTexture:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
+    normalTexture:SetPoint("BOTTOMRIGHT", frame, "TOPLEFT", 19, -19)
+
+    local pushedTexture = frame:GetPushedTexture()
+    pushedTexture:ClearAllPoints()
+    pushedTexture:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+    pushedTexture:SetPoint("BOTTOMRIGHT", frame, "TOPLEFT", 20, -20)
+
+    local count = FriendsMicroButtonCount
+    count:ClearAllPoints()
+    count:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", -1.5, 4)
+    count:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 2.5, 4)
+    count:SetTextColor(color.r, color.g, color.b)
+
+    ChatAlertFrame:ClearAllPoints()
+    ChatAlertFrame:SetPoint("BOTTOMLEFT", ChatFrame1.buttonFrame, "TOPRIGHT", -18, 56)
+end
+
 function Style:HandleChannelButton(frame)
     handleButton(frame, 0, 0.25, 0.5, 1)
 
-    frame:ClearAllPoints()
-    frame:SetPoint("TOPRIGHT", QuickJoinToastButton, "BOTTOMRIGHT", 0, -1)
+    if not SUIAddon.Client.classic then
+        frame:ClearAllPoints()
+        frame:SetPoint("TOPRIGHT", QuickJoinToastButton, "BOTTOMRIGHT", 0, -1)
+    end
     hideTexture(frame.Icon)
 
     local flash = frame.Flash
@@ -184,8 +212,10 @@ end
 
 function Style:HandleMenuButton(frame)
     handleButton(frame, 0.75, 1, 0, 0.5)
-    frame:ClearAllPoints()
-    frame:SetPoint("TOPRIGHT", ChatFrameChannelButton, "BOTTOMRIGHT", 0, -1)
+    if not SUIAddon.Client.classic then
+        frame:ClearAllPoints()
+        frame:SetPoint("TOPRIGHT", ChatFrameChannelButton, "BOTTOMRIGHT", 0, -1)
+    end
 end
 
 function Style:HandleOverflowButton(frame)
